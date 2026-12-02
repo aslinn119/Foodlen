@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-02",
+  "live_http_cases": [
+    {
+      "task": "caption",
+      "model": "v1",
+      "passed": true,
+      "device": "cuda",
+      "seconds": 10.538
+    },
+    {
+      "task": "caption",
+      "model": "v2",
+      "passed": true,
+      "device": "cuda",
+      "seconds": 7.981
+    },
+    {
+      "task": "caption",
+      "model": "v3",
+      "passed": true,
+      "device": "cuda",
+      "seconds": 7.534
+    },
+    {
+      "task": "caption",
+      "model": "v4",
+      "passed": true,
+      "device": "cuda",
+      "seconds": 9.81
+    },
+    {
+      "task": "caption",
+      "model": "scst",
+      "passed": true,
+      "device": "cuda",
+      "seconds": 10.382
+    },
+    {
+      "task": "nutrition",
+      "model": "a",
+      "passed": true,
+      "device": "cuda",
+      "seconds": 8.647
+    },
+    {
+      "task": "nutrition",
+      "model": "b",
+      "passed": true,
+      "device": "cuda",
+      "seconds": 25.286
+    },
+    {
+      "task": "interval",
+      "model": "mean",
+      "passed": true,
+      "device": "cuda",
+      "seconds": 12.725
+    },
+    {
+      "task": "interval",
+      "model": "resnet18",
+      "passed": true,
+      "device": "cuda",
+      "seconds": 13.582
+    },
+    {
+      "task": "interval",
+      "model": "clip",
+      "passed": true,
+      "device": "cuda",
+      "seconds": 13.207
+    },
+    {
+      "task": "interval",
+      "model": "nutritionverse",
+      "passed": true,
+      "device": "cuda",
+      "seconds": 13.057
+    },
+    {
+      "case": "/api/predict?task=caption&model=none",
+      "expected_status": 400,
+      "passed": true
+    },
+    {
+      "case": "/api/predict?task=caption&model=v2",
+      "expected_status": 400,
+      "passed": true
+    }
+  ],
+  "browser": {
+    "responsive_initial_layout_inspected": true,
+    "course_sample_preview": true,
+    "caption_live_rendered": true,
+    "task2_b_live_rendered": true,
+    "historical_clip_intervals_live_rendered": true,
+    "exported_json_verified": true,
+    "file_chooser_automation": "Did not complete; local sample selection and HTTP upload body verified instead."
+  },
+  "single_image_smoke_only": true
+}

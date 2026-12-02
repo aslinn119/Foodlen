@@ -1,0 +1,28 @@
+{
+  "task2_root": "task2/nutrition",
+  "challenge_root": "experiments/nutrition_challenge",
+  "captions": {
+    "v1": {
+      "source": "task1/v1_original",
+      "checkpoint": "weights/v1.pt"
+    },
+    "v2": {
+      "source": "task1/v2_vocab_repaired",
+      "checkpoint": "weights/v2.pt"
+    },
+    "v3": {
+      "source": "task1/v3/v3",
+      "checkpoint": "weights/v3.pt"
+    },
+    "v4": {
+      "source": "experiments/scst",
+      "checkpoint": "weights/v4.pt",
+      "backbone": "weights/vit_b_32-d86f8d99.pth"
+    },
+    "scst": {
+      "source": "experiments/scst",
+      "checkpoint": "weights/scst.pt",
+      "backbone": "weights/vit_b_32-d86f8d99.pth"
+    }
+  }
+}

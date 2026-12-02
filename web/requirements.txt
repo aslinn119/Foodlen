@@ -1,0 +1,2 @@
+Pillow>=10,<14
+# Model inference uses the dependencies of the selected source module.

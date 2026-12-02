@@ -1,5 +1,5 @@
 {
-  "prepared": "2026-11-28",
+  "prepared": "2026-12-02",
   "scope": "Git tracked files except this self-referential manifest",
   "files": [
     {
@@ -14,8 +14,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4160,
-      "sha256": "4b55deb99c9bd59c629a142c36824ebdab14bcd22e64975b6c33f7a545d4b455"
+      "bytes": 4706,
+      "sha256": "dfae7158ab6572e6317c6543de98579c5c47cd8bfeb707ebbb23609711356ed4"
     },
     {
       "path": "assets/Git忽略文件.json",
@@ -54,8 +54,8 @@
     },
     {
       "path": "demo/README.md",
-      "bytes": 954,
-      "sha256": "1fbe6900556ac5ea282ad8392fe98438d02db4d1a2f021e66dbcbc1ec5831a56"
+      "bytes": 1326,
+      "sha256": "04cc9ff9c7e56ffa170e90e0e475e02f95f6e54fdcd413d26e34c5fc11f5b3ae"
     },
     {
       "path": "docs/GitHub上传说明.md",
@@ -79,8 +79,8 @@
     },
     {
       "path": "docs/当前进度与剩余任务.md",
-      "bytes": 2231,
-      "sha256": "3a0283d350b283dfa837954ada0aef3657c27c6674c67c1d8b1f5e278e604928"
+      "bytes": 2314,
+      "sha256": "b3cbb8e327844a7bdbb4d287335e3d06d38fbd741777ec244dbcf3907a12c288"
     },
     {
       "path": "docs/整理与维护规则.md",
@@ -5406,6 +5406,51 @@
       "path": "task2/成果说明_2026-11-23.txt",
       "bytes": 3230,
       "sha256": "52eb2ac21a443f261986b83a80b392c479d62c79fa34f87c4d73b22a900f55c9"
+    },
+    {
+      "path": "web/.gitignore",
+      "bytes": 41,
+      "sha256": "f5a8e4979e15fbe7da62fce4cc5ab2a5931a63741bf6fbde5417231238ad0356"
+    },
+    {
+      "path": "web/README.md",
+      "bytes": 4459,
+      "sha256": "21e0bdfcb7eff67fce3fbff68739a6b0e15c21feae54ec6cb9322fcac2945559"
+    },
+    {
+      "path": "web/config.example.json",
+      "bytes": 703,
+      "sha256": "9c28f3ba52af95c5845c53b9e2fb4d4141d70f2d4f6f715fda784dbc6d0fb600"
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 13136,
+      "sha256": "2e84b3465ebfc3b240cbb70c2373698537db8a6d1e51a9d8b6b07b605fc70fca"
+    },
+    {
+      "path": "web/requirements.txt",
+      "bytes": 86,
+      "sha256": "0fabb9b35f430fb3dd73bb721aae948173f39fa2697129c06286a83846af9126"
+    },
+    {
+      "path": "web/server.py",
+      "bytes": 7298,
+      "sha256": "5aa4873599f55b3d8a5353564420b614a80783689ebb0aebbe086c68c0f7cab4"
+    },
+    {
+      "path": "web/verification.json",
+      "bytes": 2243,
+      "sha256": "50459a49eea56db747254e665e7afb6cc0e9e23204de94c672da85822d3b2647"
+    },
+    {
+      "path": "web/worker.py",
+      "bytes": 4731,
+      "sha256": "f1ca5edaaa27d2a0aab68cac9e8eeda6cde5286b030ce20e99a5822758a894ac"
+    },
+    {
+      "path": "web/启动Web.cmd",
+      "bytes": 100,
+      "sha256": "a3e3b0190c06cef3d93fb2048d26a75facad92cb9f7f3f6d81fbe274fa834aed"
     }
   ]
 }

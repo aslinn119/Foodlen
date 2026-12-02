@@ -46,3 +46,7 @@
 ## 营养挑战与创新二更新 2026年11月28日
 
 保留Task2的生成式A、normalized B及食材JSON评价，另纳入[营养极限挑战正式模块](experiments/nutrition_challenge/README.md)。新增OmniFood8K三基线同划分评价、[创新二保形区间校准](experiments/calibration/README.md)、NutritionVerse餐盘和MetaFood单对象补充实验，以及两套Tk桌面展示。挑战使用历史CLIP基线，成绩及区间参数与Task2正式B分开。目标90%覆盖未在全部字段达标；完整复核和CPU/GPU差异见模块说明。
+
+## 统一Web工作台 2026年12月2日
+
+已新增[统一Web](web/README.md)：图片上传或课程示例、V1至V4及SCST描述、Task2 A/normalized B营养JSON、Omni与NutritionVerse预测区间，支持设备选择和完整JSON导出。11个模型分支通过单图真实HTTP检查，浏览器示例推理与导出已检查；这不是全量精度复评或五图完整验收。运行python web/server.py，配置权重后访问本机8765端口。代码已入库，未部署公网，Judge/在线注意力和候选重排序仍待接入。
