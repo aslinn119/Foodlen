@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodLens · 中期评测案例</title>
+<style>
+:root {font: 16px/1.6 system-ui,"Microsoft YaHei",sans-serif; color:#17362d; background:#f3f5ef}
+* {box-sizing:border-box}
+body {margin:0}
+main {max-width:1160px; margin:auto; padding:24px clamp(16px,4vw,44px) 38px}
+a {color:#245c44; text-underline-offset:4px}
+h1 {font-size:clamp(30px,5vw,44px); margin:.35em 0 .1em}
+h2 {font-size:22px; margin:0 0 10px}
+p {margin:8px 0 14px}
+.grid {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px}
+section {background:white; border:1px solid #d8e0d5; border-radius:14px; padding:clamp(14px,3vw,24px)}
+.judge {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.8fr); gap:18px}
+img {width:100%; max-height:210px; object-fit:contain; border-radius:8px}
+table {width:100%; border-collapse:collapse; font-size:14px}
+th,td {text-align:left; padding:7px 5px; border-bottom:1px solid #e4eade}
+caption {text-align:left; padding:5px; color:#395d49}
+blockquote {margin:8px 0 16px; padding:8px 12px; border-left:3px solid #99bca7; background:#f4f7f0; overflow-wrap:anywhere}
+.note {font-size:14px; color:#395d49}
+footer {margin-top:20px}
+@media(max-width:800px) {.grid {grid-template-columns:1fr}}
+@media(max-width:470px) {.judge {grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<a href="index.html">返回推理工作台</a>
+<h1>中期评测案例</h1>
+<p>离线保存结果 · 30 张测试图的视觉 Judge，另有验证集重排序及独立营养校准样例。</p>
+<div class="grid">
+<section>
+<h2>视觉 Judge 与真人复核</h2>
+<div class="judge">
+<div><img src="../evaluation/task1_stage2/outputs/judge_four_model/deepseek_web_formal/18/image.jpg" alt="18 号食物测试图"><p class="note">18A · 旧 V2 注意力模型</p></div>
+<div><blockquote lang="en">a plate of &lt;UNK&gt; lebkuchen with a lot of salt on the surface and a pair of chopsticks on the side.</blockquote>
+<table><thead><tr><th scope="col">维度</th><th scope="col">Judge</th><th scope="col">真人</th></tr></thead><tbody><tr><th scope='row'>视觉一致性</th><td>2</td><td>1</td></tr><tr><th scope='row'>食物识别</th><td>1</td><td>1</td></tr><tr><th scope='row'>细节准确性</th><td>2</td><td>1</td></tr><tr><th scope='row'>语言质量</th><td>4</td><td>3</td></tr></tbody></table></div>
+</div>
+<p>该输出含 <code>&lt;UNK&gt;</code>，原规则要求压低语言分，Judge 给了 4/5。10 张图的 160 对评分中，有 27 对相差至少 2 分，其中语言质量占 18 对。</p>
+</section>
+<section>
+<h2>重排序前后</h2>
+<p>验证集审计样例 020</p>
+<strong>Beam 原描述</strong><blockquote lang="en">a bowl of chicken noodles soup with small pieces of carrots, chicken and a piece of parsley on a white plate.</blockquote>
+<strong>Beam + CLIP</strong><blockquote lang="en">a bowl of chicken noodles soup with small pieces of carrots, chicken and a piece of parsley on a white round plate.</blockquote>
+<p>99 张可评审计图的食材精确率从 43.69% 升至 46.95%，召回率从 33.96% 升至 37.74%。100 图中重复三词的图片占比从 20% 升至 29%。</p>
+</section>
+<section>
+<h2>同图营养点预测</h2>
+<p>Task2 模型 B 对 18 号测试图的保存预测。</p>
+<p>总重量 356.9 g · 总热量 567.7 kcal · 蛋白质 62.4 g · 脂肪 32.5 g · 碳水 19.0 g</p>
+</section>
+<section>
+<h2>独立营养区间案例</h2>
+<p>OmniFood8K 场景 80 · 历史 CLIP · 逐字段覆盖目标 90%</p>
+<table><caption>同一模型的点预测与校准区间</caption><thead><tr><th scope="col">字段</th><th scope="col">点值</th><th scope="col">区间</th></tr></thead><tbody><tr><th scope='row'>总重量</th><td>159.6 g</td><td>0.0–335.8 g</td></tr><tr><th scope='row'>总热量</th><td>199.4 kcal</td><td>0.0–571.2 kcal</td></tr><tr><th scope='row'>蛋白质</th><td>9.2 g</td><td>0.0–23.7 g</td></tr><tr><th scope='row'>脂肪</th><td>9.1 g</td><td>0.0–39.7 g</td></tr><tr><th scope='row'>碳水</th><td>19.4 g</td><td>0.0–46.5 g</td></tr></tbody></table>
+</section>
+</div>
+<footer>在线 Judge 和在线重排序待接入。营养区间各字段的目标覆盖率为 90%。</footer>
+</main></body></html>

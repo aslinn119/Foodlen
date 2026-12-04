@@ -34,7 +34,24 @@ class Handler(BaseHTTPRequestHandler):
             sample=REPO/'task2/nutrition/demo_images/dish_1556575327.png'
             if not sample.exists():return self.respond(404,{'error':'示例图片未随当前副本提供，请上传自己的图片'})
             data=sample.read_bytes();self.send_response(200);self.send_header('Content-Type','image/png');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data);return
-        if path=='/':
+        evaluation_image=REPO/'evaluation/task1_stage2/outputs/judge_four_model/deepseek_web_formal/18/image.jpg'
+        evaluation_routes={
+            '/evaluation.html': (ROOT/'evaluation.html', 'text/html; charset=utf-8'),
+            '/evaluation/task1_stage2/outputs/judge_four_model/deepseek_web_formal/18/image.jpg': (evaluation_image, 'image/jpeg'),
+        }
+        if path in evaluation_routes:
+            asset, content_type=evaluation_routes[path]
+            if not asset.is_file():
+                return self.respond(404,{'error':'离线评测文件未随当前副本提供'})
+            data=asset.read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type',content_type)
+            self.send_header('Content-Length',str(len(data)))
+            self.send_header('X-Content-Type-Options','nosniff')
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        if path in ('/', '/index.html'):
             data=(ROOT/'index.html').read_bytes();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(data)));self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(data);return
         return self.respond(404,{'error':'未找到该资源'})
     def do_POST(self):

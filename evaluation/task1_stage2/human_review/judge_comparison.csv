@@ -1,0 +1,161 @@
+﻿candidate_id,model,dimension,judge_score,human_score,absolute_difference,review_mode
+03A,V2注意力 greedy,visual_consistency,1,1,0,translation_assisted
+03A,V2注意力 greedy,food_identification,1,1,0,translation_assisted
+03A,V2注意力 greedy,detail_accuracy,1,1,0,translation_assisted
+03A,V2注意力 greedy,language_quality,4,1,3,translation_assisted
+03B,V4 full greedy,visual_consistency,3,1,2,translation_assisted
+03B,V4 full greedy,food_identification,3,2,1,translation_assisted
+03B,V4 full greedy,detail_accuracy,3,2,1,translation_assisted
+03B,V4 full greedy,language_quality,2,1,1,translation_assisted
+03C,V3.2 layer4 greedy,visual_consistency,2,3,1,translation_assisted
+03C,V3.2 layer4 greedy,food_identification,2,3,1,translation_assisted
+03C,V3.2 layer4 greedy,detail_accuracy,2,2,0,translation_assisted
+03C,V3.2 layer4 greedy,language_quality,5,3,2,translation_assisted
+03D,V1重训消融 greedy,visual_consistency,2,1,1,translation_assisted
+03D,V1重训消融 greedy,food_identification,1,1,0,translation_assisted
+03D,V1重训消融 greedy,detail_accuracy,2,1,1,translation_assisted
+03D,V1重训消融 greedy,language_quality,3,1,2,translation_assisted
+08A,V2注意力 greedy,visual_consistency,4,3,1,translation_assisted
+08A,V2注意力 greedy,food_identification,4,3,1,translation_assisted
+08A,V2注意力 greedy,detail_accuracy,3,2,1,translation_assisted
+08A,V2注意力 greedy,language_quality,5,4,1,translation_assisted
+08B,V4 full greedy,visual_consistency,2,1,1,translation_assisted
+08B,V4 full greedy,food_identification,1,1,0,translation_assisted
+08B,V4 full greedy,detail_accuracy,2,1,1,translation_assisted
+08B,V4 full greedy,language_quality,3,1,2,translation_assisted
+08C,V1重训消融 greedy,visual_consistency,2,1,1,translation_assisted
+08C,V1重训消融 greedy,food_identification,1,1,0,translation_assisted
+08C,V1重训消融 greedy,detail_accuracy,2,1,1,translation_assisted
+08C,V1重训消融 greedy,language_quality,3,1,2,translation_assisted
+08D,V3.2 layer4 greedy,visual_consistency,3,2,1,translation_assisted
+08D,V3.2 layer4 greedy,food_identification,4,2,2,translation_assisted
+08D,V3.2 layer4 greedy,detail_accuracy,2,3,1,translation_assisted
+08D,V3.2 layer4 greedy,language_quality,5,4,1,translation_assisted
+09A,V1重训消融 greedy,visual_consistency,2,1,1,translation_assisted
+09A,V1重训消融 greedy,food_identification,1,1,0,translation_assisted
+09A,V1重训消融 greedy,detail_accuracy,1,1,0,translation_assisted
+09A,V1重训消融 greedy,language_quality,5,1,4,translation_assisted
+09B,V3.2 layer4 greedy,visual_consistency,2,2,0,translation_assisted
+09B,V3.2 layer4 greedy,food_identification,1,1,0,translation_assisted
+09B,V3.2 layer4 greedy,detail_accuracy,1,1,0,translation_assisted
+09B,V3.2 layer4 greedy,language_quality,4,3,1,translation_assisted
+09C,V2注意力 greedy,visual_consistency,3,2,1,translation_assisted
+09C,V2注意力 greedy,food_identification,2,2,0,translation_assisted
+09C,V2注意力 greedy,detail_accuracy,2,1,1,translation_assisted
+09C,V2注意力 greedy,language_quality,4,3,1,translation_assisted
+09D,V4 full greedy,visual_consistency,1,1,0,translation_assisted
+09D,V4 full greedy,food_identification,1,1,0,translation_assisted
+09D,V4 full greedy,detail_accuracy,1,1,0,translation_assisted
+09D,V4 full greedy,language_quality,4,1,3,translation_assisted
+14A,V3.2 layer4 greedy,visual_consistency,3,4,1,translation_assisted
+14A,V3.2 layer4 greedy,food_identification,5,4,1,translation_assisted
+14A,V3.2 layer4 greedy,detail_accuracy,3,4,1,translation_assisted
+14A,V3.2 layer4 greedy,language_quality,5,4,1,translation_assisted
+14B,V4 full greedy,visual_consistency,3,1,2,translation_assisted
+14B,V4 full greedy,food_identification,2,1,1,translation_assisted
+14B,V4 full greedy,detail_accuracy,2,1,1,translation_assisted
+14B,V4 full greedy,language_quality,4,3,1,translation_assisted
+14C,V2注意力 greedy,visual_consistency,1,1,0,translation_assisted
+14C,V2注意力 greedy,food_identification,1,1,0,translation_assisted
+14C,V2注意力 greedy,detail_accuracy,2,1,1,translation_assisted
+14C,V2注意力 greedy,language_quality,4,2,2,translation_assisted
+14D,V1重训消融 greedy,visual_consistency,4,1,3,translation_assisted
+14D,V1重训消融 greedy,food_identification,3,1,2,translation_assisted
+14D,V1重训消融 greedy,detail_accuracy,3,1,2,translation_assisted
+14D,V1重训消融 greedy,language_quality,2,1,1,translation_assisted
+15A,V1重训消融 greedy,visual_consistency,1,2,1,translation_assisted
+15A,V1重训消融 greedy,food_identification,1,2,1,translation_assisted
+15A,V1重训消融 greedy,detail_accuracy,2,2,0,translation_assisted
+15A,V1重训消融 greedy,language_quality,2,1,1,translation_assisted
+15B,V2注意力 greedy,visual_consistency,2,2,0,translation_assisted
+15B,V2注意力 greedy,food_identification,1,2,1,translation_assisted
+15B,V2注意力 greedy,detail_accuracy,2,2,0,translation_assisted
+15B,V2注意力 greedy,language_quality,4,2,2,translation_assisted
+15C,V4 full greedy,visual_consistency,2,1,1,translation_assisted
+15C,V4 full greedy,food_identification,2,1,1,translation_assisted
+15C,V4 full greedy,detail_accuracy,2,1,1,translation_assisted
+15C,V4 full greedy,language_quality,2,2,0,translation_assisted
+15D,V3.2 layer4 greedy,visual_consistency,1,1,0,translation_assisted
+15D,V3.2 layer4 greedy,food_identification,1,1,0,translation_assisted
+15D,V3.2 layer4 greedy,detail_accuracy,1,1,0,translation_assisted
+15D,V3.2 layer4 greedy,language_quality,4,1,3,translation_assisted
+18A,V2注意力 greedy,visual_consistency,2,1,1,translation_assisted
+18A,V2注意力 greedy,food_identification,1,1,0,translation_assisted
+18A,V2注意力 greedy,detail_accuracy,2,1,1,translation_assisted
+18A,V2注意力 greedy,language_quality,4,3,1,translation_assisted
+18B,V4 full greedy,visual_consistency,2,1,1,translation_assisted
+18B,V4 full greedy,food_identification,1,1,0,translation_assisted
+18B,V4 full greedy,detail_accuracy,1,1,0,translation_assisted
+18B,V4 full greedy,language_quality,5,2,3,translation_assisted
+18C,V1重训消融 greedy,visual_consistency,4,5,1,translation_assisted
+18C,V1重训消融 greedy,food_identification,5,5,0,translation_assisted
+18C,V1重训消融 greedy,detail_accuracy,3,4,1,translation_assisted
+18C,V1重训消融 greedy,language_quality,5,4,1,translation_assisted
+18D,V3.2 layer4 greedy,visual_consistency,3,2,1,translation_assisted
+18D,V3.2 layer4 greedy,food_identification,2,1,1,translation_assisted
+18D,V3.2 layer4 greedy,detail_accuracy,2,2,0,translation_assisted
+18D,V3.2 layer4 greedy,language_quality,4,2,2,translation_assisted
+19A,V4 full greedy,visual_consistency,4,3,1,translation_assisted
+19A,V4 full greedy,food_identification,5,3,2,translation_assisted
+19A,V4 full greedy,detail_accuracy,3,3,0,translation_assisted
+19A,V4 full greedy,language_quality,4,2,2,translation_assisted
+19B,V3.2 layer4 greedy,visual_consistency,1,1,0,translation_assisted
+19B,V3.2 layer4 greedy,food_identification,1,1,0,translation_assisted
+19B,V3.2 layer4 greedy,detail_accuracy,1,1,0,translation_assisted
+19B,V3.2 layer4 greedy,language_quality,2,3,1,translation_assisted
+19C,V2注意力 greedy,visual_consistency,3,4,1,translation_assisted
+19C,V2注意力 greedy,food_identification,4,3,1,translation_assisted
+19C,V2注意力 greedy,detail_accuracy,2,3,1,translation_assisted
+19C,V2注意力 greedy,language_quality,5,3,2,translation_assisted
+19D,V1重训消融 greedy,visual_consistency,3,2,1,translation_assisted
+19D,V1重训消融 greedy,food_identification,3,2,1,translation_assisted
+19D,V1重训消融 greedy,detail_accuracy,2,2,0,translation_assisted
+19D,V1重训消融 greedy,language_quality,4,3,1,translation_assisted
+23A,V2注意力 greedy,visual_consistency,3,1,2,translation_assisted
+23A,V2注意力 greedy,food_identification,2,2,0,translation_assisted
+23A,V2注意力 greedy,detail_accuracy,2,2,0,translation_assisted
+23A,V2注意力 greedy,language_quality,4,3,1,translation_assisted
+23B,V4 full greedy,visual_consistency,4,4,0,translation_assisted
+23B,V4 full greedy,food_identification,5,4,1,translation_assisted
+23B,V4 full greedy,detail_accuracy,3,3,0,translation_assisted
+23B,V4 full greedy,language_quality,5,3,2,translation_assisted
+23C,V3.2 layer4 greedy,visual_consistency,2,1,1,translation_assisted
+23C,V3.2 layer4 greedy,food_identification,1,1,0,translation_assisted
+23C,V3.2 layer4 greedy,detail_accuracy,1,1,0,translation_assisted
+23C,V3.2 layer4 greedy,language_quality,1,1,0,translation_assisted
+23D,V1重训消融 greedy,visual_consistency,2,1,1,translation_assisted
+23D,V1重训消融 greedy,food_identification,1,1,0,translation_assisted
+23D,V1重训消融 greedy,detail_accuracy,2,1,1,translation_assisted
+23D,V1重训消融 greedy,language_quality,5,1,4,translation_assisted
+28A,V2注意力 greedy,visual_consistency,3,4,1,translation_assisted
+28A,V2注意力 greedy,food_identification,1,2,1,translation_assisted
+28A,V2注意力 greedy,detail_accuracy,2,3,1,translation_assisted
+28A,V2注意力 greedy,language_quality,3,3,0,translation_assisted
+28B,V4 full greedy,visual_consistency,1,1,0,translation_assisted
+28B,V4 full greedy,food_identification,1,1,0,translation_assisted
+28B,V4 full greedy,detail_accuracy,1,1,0,translation_assisted
+28B,V4 full greedy,language_quality,1,1,0,translation_assisted
+28C,V1重训消融 greedy,visual_consistency,3,3,0,translation_assisted
+28C,V1重训消融 greedy,food_identification,1,2,1,translation_assisted
+28C,V1重训消融 greedy,detail_accuracy,2,2,0,translation_assisted
+28C,V1重训消融 greedy,language_quality,5,2,3,translation_assisted
+28D,V3.2 layer4 greedy,visual_consistency,2,1,1,translation_assisted
+28D,V3.2 layer4 greedy,food_identification,1,1,0,translation_assisted
+28D,V3.2 layer4 greedy,detail_accuracy,1,1,0,translation_assisted
+28D,V3.2 layer4 greedy,language_quality,2,1,1,translation_assisted
+30A,V1重训消融 greedy,visual_consistency,2,2,0,translation_assisted
+30A,V1重训消融 greedy,food_identification,4,2,2,translation_assisted
+30A,V1重训消融 greedy,detail_accuracy,2,2,0,translation_assisted
+30A,V1重训消融 greedy,language_quality,5,2,3,translation_assisted
+30B,V2注意力 greedy,visual_consistency,4,5,1,translation_assisted
+30B,V2注意力 greedy,food_identification,5,5,0,translation_assisted
+30B,V2注意力 greedy,detail_accuracy,4,4,0,translation_assisted
+30B,V2注意力 greedy,language_quality,5,4,1,translation_assisted
+30C,V3.2 layer4 greedy,visual_consistency,1,1,0,translation_assisted
+30C,V3.2 layer4 greedy,food_identification,1,1,0,translation_assisted
+30C,V3.2 layer4 greedy,detail_accuracy,1,1,0,translation_assisted
+30C,V3.2 layer4 greedy,language_quality,2,1,1,translation_assisted
+30D,V4 full greedy,visual_consistency,1,1,0,translation_assisted
+30D,V4 full greedy,food_identification,1,1,0,translation_assisted
+30D,V4 full greedy,detail_accuracy,1,1,0,translation_assisted
+30D,V4 full greedy,language_quality,2,1,1,translation_assisted

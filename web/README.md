@@ -54,3 +54,7 @@ Judge在线评分、注意力在线生成和CLIP候选重排序尚未接入本�
 ## 实现
 
 `server.py`提供本地HTTP API，`worker.py`负责隔离加载旧模型，`index.html`是无构建依赖的响应式页面。验收记录见verification.json，浏览器课程示例的描述、Task2 B和区间推理及JSON导出均已验证；操作系统文件选择器的自动化未完成，这一限制与HTTP上传测试分开记录。
+
+## 中期离线评测案例
+
+点击页面右上角「评测案例」，可展示真人复核、重排序、营养点值与独立校准区间。也可直接打开 evaluation.html 查看离线快照。更多实验口径见[中期评测阶段收尾](../evaluation/task1_stage2/human_review/README.md)。
