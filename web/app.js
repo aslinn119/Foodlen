@@ -444,9 +444,22 @@
     $('main-img').src = state.livePreviewURL;
     $('source-line').textContent = `实时上传 (${f.name}) · source=live_inference`;
     $('dish-title').textContent = '正在分析食物图像…';
+    $('cap-model-pill').textContent = '等待模型推理';
+    $('caption-text').textContent = '正在准备实时推理…';
     $('cap-switcher').replaceChildren();
+    $('ing-chips').innerHTML = '<span class="card-sub">等待实时营养模型输出…</span>';
     $('btn-live-interval').hidden = true;
     $('btn-rerun').hidden = false;
+
+    $('conformal-badge').textContent = 'Split Conformal · 实时推理';
+    $('nut-sub').textContent = '等待营养与区间模型返回…';
+    $('kpi-cal').textContent = '—'; $('kpi-cal-range').textContent = '—';
+    $('kpi-wt').textContent = '—'; $('kpi-wt-range').textContent = '—';
+    $('kpi-pro').textContent = '—'; $('kpi-pro-range').textContent = '—';
+    renderBar('fat', '脂肪', null, null, null, 100);
+    renderBar('carb', '碳水', null, null, null, 120);
+    state.lastExportObj = { source: 'live_inference', filename: f.name, status: 'pending' };
+
     renderTrustPanel();
     switchView('analyze');
     await runSerialPipeline(f);
@@ -463,11 +476,24 @@
     const ivModel = firstReady('interval', 'clip');
 
     try {
+      if (!capModel && !nutModel && !ivModel) {
+        $('dish-title').textContent = '实时模型未配置（请检查 web/config.local.json）';
+        $('cap-model-pill').textContent = '描述模型未配置';
+        $('caption-text').textContent = '未配置可用描述权重，请检查 web/config.local.json。';
+        $('ing-chips').innerHTML = '<span class="card-sub">营养模型未配置</span>';
+        $('conformal-badge').textContent = 'Split Conformal · 未配置';
+        $('nut-sub').textContent = '实时营养与区间模型均未配置，请检查 web/config.local.json';
+        state.lastExportObj = { source: 'live_inference', filename: f.name, error: '未配置任何实时模型权重' };
+        setBanner('当前目录尚未配置实时模型权重（web/config.local.json）', true, false);
+        return;
+      }
+
+      $('dish-title').textContent = f.name.replace(/\.[^.]+$/, '');
+
       if (capModel) {
         setBanner(`1/3 正在串行推理英文描述 (${capModel})…`, false, true);
         const capRes = await callPredict('caption', capModel, dev, f);
         state.liveData.caption = capRes;
-        $('dish-title').textContent = f.name.replace(/\.[^.]+$/, '');
         $('cap-model-pill').textContent = `生成描述 · ${capModel.toUpperCase()}`;
         $('caption-text').textContent = capRes.result.caption;
       } else {
@@ -493,6 +519,9 @@
         $('kpi-pro').textContent = `${fmt(n.protein_g, 1)} g`;
         renderBar('fat', '脂肪', n.fat_g, null, null, 100);
         renderBar('carb', '碳水', n.carbohydrate_g, null, null, 120);
+      } else {
+        $('ing-chips').innerHTML = '<span class="card-sub">营养模型未配置</span>';
+        $('nut-sub').textContent = '营养模型未配置（请检查 web/config.local.json）';
       }
 
       if (ivModel) {
@@ -512,6 +541,11 @@
           renderBar('fat', '脂肪', fields.fat_g.point, fields.fat_g.lower, fields.fat_g.upper, 100);
           renderBar('carb', '碳水', fields.carbohydrate_g.point, fields.carbohydrate_g.lower, fields.carbohydrate_g.upper, 120);
         }
+      } else {
+        $('conformal-badge').textContent = 'Split Conformal · 未配置';
+        $('kpi-cal-range').textContent = '区间模型未配置';
+        $('kpi-wt-range').textContent = '区间模型未配置';
+        $('kpi-pro-range').textContent = '区间模型未配置';
       }
       state.lastExportObj = { source: 'live_inference', ...state.liveData };
       setBanner('实时串行推理完成（source=live_inference）');
