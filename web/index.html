@@ -1,28 +1,219 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FoodLens 食物图像实验室</title>
-<style>
-:root{font-family:Inter,"Microsoft YaHei",system-ui,sans-serif;color:#17362d;background:#f3f5ef;--green:#245c44}*{box-sizing:border-box}body{margin:0}header{padding:23px 5vw;border-bottom:1px solid #d8e0d5;display:flex;justify-content:space-between;align-items:center}.brand{font-size:26px;font-weight:800;letter-spacing:-1px}.brand small{font-size:12px;letter-spacing:2px;margin-left:16px;font-weight:500}.badge{font-size:12px;background:#e3ebdf;padding:8px 13px;border-radius:30px}main{max-width:1280px;margin:auto;padding:36px 28px}.eyebrow{letter-spacing:3px;font-size:11px;color:#6d8073}h1{font-size:40px;margin:12px 0 14px;letter-spacing:-1.5px}p{line-height:1.8;color:#697c70;font-size:14px}.intro{max-width:760px}.tabs{display:flex;gap:8px;margin:29px 0 24px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #cdd8cb;background:white;color:#284637;border-radius:9px;padding:12px 20px}button:disabled{opacity:.5;cursor:not-allowed}.tabs button{background:transparent}.tabs .active{background:var(--green);color:white;border-color:var(--green)}.workspace{display:grid;grid-template-columns:1fr 1.25fr;gap:22px}.card{background:#fff;border:1px solid #dfe6db;border-radius:15px;padding:26px;min-width:0}h2{margin:0;font-size:18px}.sub{font-size:12px;color:#7a8b80}.drop{margin:20px 0;border:1.5px dashed #b4c8b6;background:#f7f9f3;border-radius:12px;min-height:255px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer}.drop:focus-visible,button:focus-visible{outline:3px solid #d3a856;outline-offset:3px}.drop img{max-width:100%;max-height:290px;object-fit:contain;border-radius:7px}select{width:100%;padding:12px;border:1px solid #ccd7ca;border-radius:8px;font:inherit;color:#294636;background:#fff;margin:7px 0 15px}label{font-size:12px;font-weight:600}.run{width:100%;background:var(--green);color:white;border:0;margin-top:4px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.hint{background:#f5f7f1;padding:13px 15px;border-radius:8px;line-height:1.7;font-size:12px;color:#6a796e;margin-top:18px}.empty{min-height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#849487;text-align:center}.empty .orb{font-size:42px;margin-bottom:18px;color:#b4c8b1}.caption{font-size:26px;line-height:1.65;margin:30px 0;overflow-wrap:anywhere}.meta{font-size:12px;color:#76867a;line-height:1.9;overflow-wrap:anywhere}.status{font-size:12px;padding:6px 10px;background:#edf3e8;border-radius:20px}.error{background:#fff0e9;color:#994c31;padding:15px;border-radius:8px;margin-top:18px}.metric{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.metric div{background:#f4f7f0;border-radius:9px;padding:17px}.metric strong{font-size:25px;display:block;margin:8px 0}.metric span{font-size:12px;color:#718171}.items{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.chip{font-size:12px;padding:7px 10px;border:1px solid #dce5d6;border-radius:20px}table{border-collapse:collapse;width:100%;margin:22px 0;font-size:13px}td,th{text-align:left;padding:13px 7px;border-bottom:1px solid #e4eade}th{color:#738775;font-size:11px}details{margin-top:25px}summary{cursor:pointer;font-size:12px;color:#73836f}pre{overflow:auto;max-height:300px;background:#f4f6f1;padding:15px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.footer{font-size:11px;line-height:1.8;color:#81917e;margin:25px 0}.spin{display:inline-block;width:20px;height:20px;border:2px solid #cad9c5;border-top-color:#386748;border-radius:100%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}[hidden]{display:none!important}@media(max-width:760px){main{padding:25px 16px}header{padding:20px}.brand small{display:none}h1{font-size:30px}.workspace{grid-template-columns:1fr}.card{padding:20px}}
-</style>
-<header><div class="brand">FoodLens<small>食物图像实验室</small></div><span class="badge">课程研究 · 本地推理</span></header>
-<main><div class="eyebrow">FROM FOOD IMAGE TO UNDERSTANDING</div><h1>一张图片，探索食物的更多信息。</h1><p class="intro">在同一个工作台生成英文描述、分析食材与营养，或查看营养预测区间。每次结果都记录模型身份与实际运行设备，支持导出。</p>
-<nav class="tabs" aria-label="任务选择"><button class="active" data-task="caption">01 图像描述</button><button data-task="nutrition">02 食材与营养</button><button data-task="interval">03 营养预测区间</button></nav>
-<div class="workspace"><section class="card"><div class="row"><h2>输入图片</h2><span class="sub">PNG / JPG / WebP · ≤12 MB</span></div><input type="file" accept="image/*" id="file" hidden><div class="drop" id="drop" role="button" tabindex="0" aria-label="选择食物图片"><div id="prompt"><div style="font-size:33px;margin-bottom:12px">＋</div><strong>点击选择，或将图片拖到这里</strong><p>选取一张清晰的食物 RGB 图片</p></div><img id="preview" alt="选中的食物图片" hidden></div><div id="filename" class="sub"></div><button id="sample" style="margin-top:12px;font-size:12px;padding:8px 12px">使用课程示例</button>
-<div style="margin-top:20px"><label for="model">模型版本</label><select id="model"></select><label for="device">运行设备</label><select id="device"><option value="auto">自动选择 GPU / CPU</option><option value="cpu">CPU</option><option value="cuda">GPU · CUDA</option></select></div><button class="run" id="run" disabled>开始生成描述 →</button><div class="hint" id="hint"></div></section>
-<section class="card"><div class="row"><h2 id="resultTitle">图像描述</h2><span class="status" id="status" aria-live="polite">等待输入</span></div><div id="output"><div class="empty"><div class="orb">◎</div><strong>等待你的第一张食物图片</strong><p>选择图片和模型，运行结果将在这里呈现。</p></div></div><div class="error" id="error" role="alert" hidden></div><button id="download" hidden>导出完整 JSON ↓</button></section></div>
-<div class="footer">FoodLens · 刘九尔 / 刘杰 / 李馨瑶　｜　实时模型推理，无模拟分数。营养数值是模型估计；逐字段90%是校准目标，不代表单图或五项联合保证。<br>四模型离线评价使用原V2与重训V1，本页面分别标明原始V1和词表修复V2，不混用历史成绩。Judge与注意力的统一在线接口尚未接入。</div></main>
-<script>
-let task='caption',catalog={},file=null,last=null,previewURL=null,busy=false;const $=id=>document.getElementById(id);
-const info={caption:['图像描述','开始生成描述 →','V2为词表修复版；V1为原始基线，V3为layer4版本。SCST是独立实验模型，没有可靠提升结论。'],nutrition:['食材与营养','开始分析营养 →','A自回归生成JSON；B使用normalized权重，通过分类与回归组装JSON。0克分量或误报会按实际输出保留。'],interval:['营养预测区间','开始预测区间 →','Omni使用历史CLIP等冻结基线，与Task2正式B分开。餐盘适配建议GPU；覆盖率仅适用于对应数据域，区间可能很宽。']};
-function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
-function reset(){last=null;$('download').hidden=true;$('error').hidden=true;$('output').replaceChildren(el('div','选择图片与模型后运行，结果会显示在这里。','empty'));$('status').textContent='等待运行'}
-function available(){const m=(catalog[task]||[]).find(x=>x.id===$('model').value);$('run').disabled=busy||!file||!m?.ready}
-function renderModels(){const s=$('model');s.replaceChildren();for(const m of catalog[task]||[]){const o=el('option',m.label+(m.ready?'':' · 资源未配置'));o.value=m.id;o.disabled=!m.ready;s.append(o)}const first=(catalog[task]||[]).find(x=>x.ready);if(first)s.value=first.id;available()}
-function pick(f){if(busy||!f)return;if(f.size>12*1024*1024){$('error').textContent='图片不能超过12 MB';$('error').hidden=false;return}file=f;if(previewURL)URL.revokeObjectURL(previewURL);previewURL=URL.createObjectURL(f);$('preview').src=previewURL;$('preview').hidden=false;$('prompt').hidden=true;$('filename').textContent=f.name;reset();available()}
-$('sample').onclick=async()=>{if(busy)return;try{const r=await fetch('/sample.png');if(!r.ok)throw Error('示例图片不可用，请自行上传');pick(new File([await r.blob()],'course_sample.png',{type:'image/png'}))}catch(e){$('error').textContent=e.message;$('error').hidden=false}};
-$('file').onchange=e=>pick(e.target.files[0]);$('drop').onclick=()=>$('file').click();$('drop').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();$('file').click()}};$('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();if(!busy)pick(e.dataTransfer.files[0])};
-document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{if(busy)return;task=b.dataset.task;document.querySelectorAll('[data-task]').forEach(x=>x.classList.toggle('active',x===b));$('resultTitle').textContent=info[task][0];$('run').textContent=info[task][1];$('hint').textContent=info[task][2];reset();renderModels()});$('model').onchange=()=>{reset();available()};$('device').onchange=reset;
-function show(data){const out=$('output');out.replaceChildren();const r=data.result;if(data.task==='caption')out.append(el('div',r.caption,'caption'));else if(data.task==='nutrition'){const n=r.nutrition;const metrics=el('div',undefined,'metric');for(const [label,key,unit] of [['总重量','total_weight_g','g'],['热量','total_calories_kcal','kcal']]){const box=el('div');box.append(el('span',label),el('strong',`${n[key]} ${unit}`));metrics.append(box)}out.append(metrics);const items=el('div',undefined,'items');for(const item of n.items||[])items.append(el('span',`${item.name} · ${item.weight_g} g`,'chip'));out.append(items);const t=el('table');for(const [label,key] of [['蛋白质','protein_g'],['脂肪','fat_g'],['碳水化合物','carbohydrate_g']]){const tr=el('tr');tr.append(el('td',label),el('td',`${n[key]} g`));t.append(tr)}out.append(t);out.append(el('p',r.warning||'模型输出为估计值。'));}else{const t=el('table');const head=el('tr');for(const x of ['字段','点预测','下界','上界'])head.append(el('th',x));t.append(head);const names={total_weight_g:'重量',total_calories_kcal:'热量',protein_g:'蛋白质',fat_g:'脂肪',carbohydrate_g:'碳水'};for(const [key,f]of Object.entries(r.fields)){const tr=el('tr');tr.append(el('td',`${names[key]||key} / ${f.unit}`));for(const k of ['point','lower','upper'])tr.append(el('td',Number(f[k]).toFixed(2)));t.append(tr)}out.append(t);out.append(el('p','逐字段目标覆盖率 '+(r.target_coverage*100)+'%；这里不展示新图片的“正确率”，因为没有真实标签。'))}
-out.append(el('div',`实时推理 · ${data.model_id} · ${data.device} · ${data.elapsed_seconds} 秒（含模型加载）`,'meta'));if(r.calibration_version)out.append(el('div','校准版本：'+r.calibration_version,'meta'));if(r.model_version||r.version)out.append(el('div','模型版本：'+(r.model_version||r.version),'meta'));const details=el('details');details.append(el('summary','查看完整结果与溯源信息'),el('pre',JSON.stringify(data,null,2)));out.append(details)}
-$('run').onclick=async()=>{if(busy||!file)return;busy=true;last=null;$('download').hidden=true;available();document.querySelectorAll('select,[data-task]').forEach(x=>x.disabled=true);$('error').hidden=true;$('status').textContent='正在推理';$('output').replaceChildren(el('div','模型正在加载并运行，请稍候…','empty'));try{const q=new URLSearchParams({task,model:$('model').value,device:$('device').value,name:file.name});const res=await fetch('/api/predict?'+q,{method:'POST',body:file});const data=await res.json();if(!res.ok)throw Error(data.error||'运行失败');last=data;show(data);$('status').textContent='推理完成';$('download').hidden=false}catch(e){$('error').textContent=e.message;$('error').hidden=false;$('status').textContent='运行失败';$('output').replaceChildren(el('div','本次没有产生可用结果，请检查输入或配置后重试。','empty'))}finally{busy=false;document.querySelectorAll('select,[data-task]').forEach(x=>x.disabled=false);available()}};
-$('download').onclick=()=>{if(!last)return;const u=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='foodlens-'+last.task+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-$('hint').textContent=info.caption[2];fetch('/api/models').then(r=>r.json()).then(c=>{catalog=c;renderModels()}).catch(()=>{$('status').textContent='服务不可用';$('error').textContent='无法连接本地模型服务';$('error').hidden=false});
-</script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodLens · 食物图像分析与可信评测</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M19.5 4.5C12.5 4.5 6.5 8.5 5 15.5C4.6 17.3 4.8 18.8 5.2 19.8C6.2 20.2 7.7 20.4 9.5 20C16.5 18.5 20.5 12.5 19.5 4.5Z" fill="#1B4D2E"/>
+        <path d="M5 19.5C8.5 15.5 12.5 12 17 8.5" stroke="#F8F7F2" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>FoodLens</span>
+    </div>
+    <nav class="nav-tabs" aria-label="主导航">
+      <button type="button" class="nav-tab active" data-view="analyze">图像分析</button>
+      <button type="button" class="nav-tab" data-view="cases">评测案例</button>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="btn-ghost" id="btn-settings" aria-expanded="false">模型设置</button>
+      <button type="button" class="btn-link" id="btn-sample">课程示例实时推理</button>
+      <button type="button" class="btn-primary" id="btn-upload">上传食物图片</button>
+      <input type="file" id="file-input" accept="image/*" hidden>
+    </div>
+  </div>
+</header>
+
+<div class="settings-drawer" id="settings-drawer" hidden>
+  <div class="settings-inner">
+    <div class="setting-field">
+      <label for="sel-caption">描述模型</label>
+      <select id="sel-caption"></select>
+    </div>
+    <div class="setting-field">
+      <label for="sel-nutrition">营养模型</label>
+      <select id="sel-nutrition"></select>
+    </div>
+    <div class="setting-field">
+      <label for="sel-interval">区间校准模型</label>
+      <select id="sel-interval"></select>
+    </div>
+    <div class="setting-field">
+      <label for="sel-device">运行设备</label>
+      <select id="sel-device">
+        <option value="auto">自动 (GPU / CPU)</option>
+        <option value="cpu">CPU</option>
+        <option value="cuda">GPU · CUDA</option>
+      </select>
+    </div>
+    <button type="button" class="btn-primary btn-sm" id="btn-rerun" hidden>用当前设置重跑实时推理</button>
+  </div>
+</div>
+
+<div class="status-banner" id="status-banner" hidden>
+  <span class="spinner" id="status-spin" hidden></span>
+  <span id="status-text"></span>
+</div>
+
+<main class="container">
+  <!-- View 1: 图像分析 -->
+  <section id="view-analyze" class="analyze-grid">
+    <!-- 左栏主卡 -->
+    <article class="card left-card" id="drop-zone">
+      <div class="img-stage" id="img-stage" title="支持点击或拖拽食物图片到此区域">
+        <img id="main-img" alt="食物图像预览">
+        <span class="stage-overlay-pill" id="stage-overlay-pill" hidden></span>
+      </div>
+      <div class="source-line" id="source-line">—</div>
+      <h1 class="dish-title" id="dish-title">—</h1>
+      <div class="caption-row">
+        <div class="cap-controls">
+          <span class="soft-pill" id="cap-model-pill">生成描述 · V4</span>
+          <div class="cap-switcher" id="cap-switcher"></div>
+        </div>
+        <p class="caption-text" id="caption-text">—</p>
+      </div>
+      <div class="ingredients-footer">
+        <div class="ing-chips" id="ing-chips"></div>
+        <button type="button" class="btn-outline btn-sm" id="btn-json">查看 / 导出 JSON</button>
+      </div>
+    </article>
+
+    <!-- 右栏双卡 -->
+    <div class="right-col">
+      <!-- 右栏上卡：营养成分与 90% 预测区间 -->
+      <article class="card nut-card">
+        <div class="card-head">
+          <div>
+            <h2>营养成分与 90% 预测区间</h2>
+            <p class="card-sub" id="nut-sub">逐字段 90% 为校准目标，非单图或五项联合保证</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn-outline btn-xs" id="btn-live-interval" hidden>实时计算 90% 区间</button>
+            <span class="soft-pill" id="conformal-badge">Split Conformal</span>
+          </div>
+        </div>
+
+        <div class="kpi-strip" id="kpi-strip">
+          <div class="kpi-box">
+            <span class="kpi-label">总热量</span>
+            <strong class="kpi-val" id="kpi-cal">—</strong>
+            <span class="kpi-range" id="kpi-cal-range">—</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">总重量</span>
+            <strong class="kpi-val" id="kpi-wt">—</strong>
+            <span class="kpi-range" id="kpi-wt-range">—</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">蛋白质</span>
+            <strong class="kpi-val" id="kpi-pro">—</strong>
+            <span class="kpi-range" id="kpi-pro-range">—</span>
+          </div>
+        </div>
+
+        <div class="interval-bars" id="interval-bars">
+          <div class="bar-item">
+            <div class="bar-top">
+              <span class="bar-name" id="bar-fat-name">脂肪 —</span>
+              <span class="bar-range" id="bar-fat-range">—</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="bar-fat-fill"></div><div class="bar-dot" id="bar-fat-dot"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top">
+              <span class="bar-name" id="bar-carb-name">碳水 —</span>
+              <span class="bar-range" id="bar-carb-range">—</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="bar-carb-fill"></div><div class="bar-dot" id="bar-carb-dot"></div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 右栏下卡：可信评测与注意力解释 -->
+      <article class="card trust-card">
+        <div class="card-head">
+          <h2>可信评测与注意力解释</h2>
+          <span class="soft-pill" id="trust-mode-badge">离线案例</span>
+        </div>
+
+        <div class="judge-grid" id="judge-grid">
+          <div class="judge-box"><span>视觉一致性</span><strong id="j-vis">—</strong></div>
+          <div class="judge-box"><span>食物识别</span><strong id="j-id">—</strong></div>
+          <div class="judge-box"><span>细节准确</span><strong id="j-det">—</strong></div>
+          <div class="judge-box"><span>语言流畅</span><strong id="j-lang">—</strong></div>
+        </div>
+
+        <div class="trust-bottom" id="trust-bottom">
+          <div class="trust-toggles">
+            <button type="button" class="toggle-btn active" id="btn-mode-attn">注意力热图</button>
+            <button type="button" class="toggle-btn" id="btn-mode-rerank">重排序对比</button>
+            <p class="trust-note" id="trust-note"></p>
+          </div>
+          <div class="trust-preview" id="trust-preview"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- View 2: 评测案例 -->
+  <section id="view-cases" class="cases-view" hidden>
+    <div class="cases-header">
+      <div>
+        <h2>离线精选评测案例库</h2>
+        <p class="card-sub">点击任意卡片即可在「图像分析」中加载完整离线数据；所有结果均来自仓库真实实验记录</p>
+      </div>
+      <div class="filter-bar" id="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all">全部</button>
+        <button type="button" class="filter-btn" data-filter="judge">Judge 盲评</button>
+        <button type="button" class="filter-btn" data-filter="attention">注意力热图</button>
+        <button type="button" class="filter-btn" data-filter="rerank">重排序对比</button>
+      </div>
+    </div>
+    <div class="cases-gallery" id="cases-gallery"></div>
+
+    <div class="exp-section">
+      <h2>任务与创新点定量实验汇总</h2>
+      <div class="exp-grid" id="exp-grid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- JSON & 溯源弹窗 -->
+<div class="modal-backdrop" id="json-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="card-head">
+      <h2 id="modal-title">完整结果与溯源信息</h2>
+      <div class="head-actions">
+        <button type="button" class="btn-primary btn-sm" id="btn-download-json">导出 JSON ↓</button>
+        <button type="button" class="btn-ghost btn-sm" id="btn-close-modal">关闭</button>
+      </div>
+    </div>
+    <pre class="json-pre" id="json-pre"></pre>
+  </div>
+</div>
+
+<!-- 图片放大弹窗（用于高清查看词级注意力热图） -->
+<div class="modal-backdrop" id="img-modal" hidden>
+  <div class="modal-card" style="width:min(920px,96vw)" role="dialog" aria-modal="true" aria-labelledby="img-modal-title">
+    <div class="card-head">
+      <h2 id="img-modal-title">预置 V2 词级注意力样例（独立样本）</h2>
+      <button type="button" class="btn-ghost btn-sm" id="btn-close-img-modal">关闭</button>
+    </div>
+    <p class="card-sub" id="img-modal-cap"></p>
+    <div style="text-align:center;overflow:auto;max-height:68vh">
+      <img id="img-modal-pic" alt="高清词级注意力热图" style="max-width:100%;border-radius:10px;border:1px solid var(--border)">
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
