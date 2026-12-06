@@ -747,13 +747,19 @@
         ]);
     }
     if (exp.task2_summary) {
-      addCard('任务二结构化膳食 (Test 506) & 营养极限挑战', 'Task2 F1/MAE 与 Split Conformal 90% 目标实测覆盖率',
-        ['模型 / 实验', '指标 1', '指标 2'],
-        [
-          ...exp.task2_summary.filter((r) => r.split === 'test').map((r) => [`Task2 ${r.model.toUpperCase()}`, `Micro-F1 ${r.micro_f1.toFixed(3)}`, `热量MAE ${r.calories_mae_kcal.toFixed(1)} kcal`]),
-          ...(exp.challenge_omni || []).filter((r) => r.model === 'clip' && r.field === 'total_calories_kcal').map((r) => ['Omni CLIP (2,368)', `热量覆盖 ${(r.coverage * 100).toFixed(2)}%`, `均值宽 ${r.mean_width.toFixed(1)} kcal`]),
-          ...(exp.challenge_nv || []).filter((r) => r.model === 'adapted' && r.field === 'total_calories_kcal').map((r) => ['餐盘适配 (67)', `热量覆盖 ${(r.coverage * 100).toFixed(2)}%`, `均值宽 ${r.mean_width.toFixed(1)} kcal`]),
-        ]);
+      const findMetric = (arr, m, f) => (arr || []).find((r) => r.model === m && r.field === f);
+      const task2Rows = exp.task2_summary.filter((r) => r.split === 'test')
+        .map((r) => [`Task2 ${r.model.toUpperCase()}`, `Micro-F1 ${r.micro_f1.toFixed(3)}`, `热量MAE ${r.calories_mae_kcal.toFixed(1)} kcal`]);
+      for (const [m, label] of [['clip', 'Omni CLIP (2,368)'], ['resnet18', 'Omni ResNet18 (2,368)']]) {
+        const cal = findMetric(exp.challenge_omni, m, 'total_calories_kcal');
+        const wt = findMetric(exp.challenge_omni, m, 'total_weight_g');
+        if (cal) task2Rows.push([label, `热量MAE ${cal.MAE.toFixed(1)} kcal`, wt ? `总重MAE ${wt.MAE.toFixed(1)} g` : '—']);
+      }
+      const nvCal = findMetric(exp.challenge_nv, 'adapted', 'total_calories_kcal');
+      const nvWt = findMetric(exp.challenge_nv, 'adapted', 'total_weight_g');
+      if (nvCal) task2Rows.push(['餐盘适配 (67)', `热量MAE ${nvCal.mae.toFixed(1)} kcal`, nvWt ? `总重MAE ${nvWt.mae.toFixed(1)} g` : '—']);
+      addCard('任务二 · 结构化膳食 (Test 506) & 单图营养点预测', 'Task2 A/B/BGEN 的 F1、热量 MAE 与营养挑战单图点误差',
+        ['模型 / 实验', '核心指标 1', '核心指标 2'], task2Rows);
     }
     if (exp.judge_means && exp.judge_means.length) {
       const judgeRows = exp.judge_means.map((r) => [r['Caption 模型'], r['视觉一致性'], r['食物识别准确性'], r['细节准确性'], r['语言质量']]);
@@ -777,6 +783,27 @@
           ['4 Beam+Greedy 全图', `${(m.plus_greedy.point[0] * 100).toFixed(2)}%`, `${(m.plus_greedy.point[1] * 100).toFixed(2)}%`],
           ['9 槽位 局部+全图', `${(m.expanded_local.point[0] * 100).toFixed(2)}%`, `${(m.expanded_local.point[1] * 100).toFixed(2)}%`],
         ]);
+    }
+    if (exp.challenge_omni || exp.challenge_nv) {
+      const findMetric = (arr, m, f) => (arr || []).find((r) => r.model === m && r.field === f);
+      const covRows = [];
+      for (const [m, label] of [['clip', 'Omni CLIP (2,368)'], ['resnet18', 'Omni ResNet18 (2,368)']]) {
+        const cal = findMetric(exp.challenge_omni, m, 'total_calories_kcal');
+        const all5 = exp.challenge_coverage && exp.challenge_coverage[m] ? exp.challenge_coverage[m].all_five_covered_fraction : null;
+        if (cal) {
+          const tag = cal.coverage < 0.9 ? '（欠覆盖）' : '';
+          const all5Txt = all5 != null ? ` · 五项全中 ${(all5 * 100).toFixed(2)}%` : '';
+          covRows.push([label, `${(cal.coverage * 100).toFixed(2)}%${tag}`, `${cal.mean_width.toFixed(1)} kcal${all5Txt}`]);
+        }
+      }
+      const nvCal = findMetric(exp.challenge_nv, 'adapted', 'total_calories_kcal');
+      const nvCarb = findMetric(exp.challenge_nv, 'adapted', 'carbohydrate_g');
+      if (nvCal) {
+        const carbNote = nvCarb ? `（碳水 ${(nvCarb.coverage * 100).toFixed(2)}% 欠覆盖）` : '';
+        covRows.push(['NutritionVerse 餐盘适配 (67)', `${(nvCal.coverage * 100).toFixed(2)}%（宽区间）`, `${nvCal.mean_width.toFixed(1)} kcal${carbNote}`]);
+      }
+      addCard('创新二 · Split Conformal 营养区间校准', '90% 目标下实测覆盖率与平均区间宽度（如实标注欠覆盖与宽区间现象）',
+        ['实验 / 模型', '热量覆盖率 (90%目标)', '平均区间宽度 / 联合覆盖'], covRows);
     }
   }
 

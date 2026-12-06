@@ -268,6 +268,7 @@ def build_offline_experiments():
         'scst_judge_summary': scst_judge_summary,
         'task2_summary': _read_json('task2/nutrition/results_repaired_20261123/summary.json'),
         'challenge_omni': _read_json('experiments/nutrition_challenge/challenge_external/results/metrics.json'),
+        'challenge_coverage': _read_json('experiments/nutrition_challenge/challenge_external/results/coverage_summary.json'),
         'challenge_nv': _read_json('experiments/nutrition_challenge/challenge_external/nutritionverse_extension/metrics.json'),
         'judge_means': _read_csv('evaluation/task1_stage2/outputs/judge_four_model/正式盲评_四模型均分.csv'),
         'rerank_coco': _read_json('experiments/reranking/results/coco_metrics.json'),
