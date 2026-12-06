@@ -130,6 +130,16 @@ def build_offline_cases():
     scst_orig = {r['image_id']: r['caption'] for r in _read_jsonl('experiments/scst/results/ce_original_test_predictions.jsonl')}
     scst_cont = {r['image_id']: r['caption'] for r in _read_jsonl('experiments/scst/results/ce_continued_test_predictions.jsonl')}
     scst_rl = {r['image_id']: r['caption'] for r in _read_jsonl('experiments/scst/results/scst_test_predictions.jsonl')}
+    scst_judge_rows = _read_jsonl('experiments/scst/results/scst_judge_scores.jsonl')
+    scst_judge_map = {}
+    for jr in scst_judge_rows:
+        if jr.get('model') == 'scst' and jr.get('image_id'):
+            scst_judge_map[jr['image_id']] = {
+                'visual_consistency': jr.get('visual_consistency'),
+                'food_identification': jr.get('food_identification'),
+                'detail_accuracy': jr.get('detail_accuracy'),
+                'language_quality': jr.get('language_quality'),
+            }
 
     by_img = {}
     for r in judge_rows:
@@ -154,6 +164,7 @@ def build_offline_cases():
                 'ce_continued': scst_cont.get(fn, ''),
                 'scst': scst_rl.get(fn, ''),
                 'scst_zh': _translate_offline_caption(scst_rl.get(fn, ''), caps_zh),
+                'judge_scores': scst_judge_map.get(fn),
             } if fn in scst_rl else None,
         })
         cand_txt = r.get('candidate', '')
@@ -236,11 +247,25 @@ def build_offline_cases():
 
 
 def build_offline_experiments():
+    scst_judge_rows = _read_jsonl('experiments/scst/results/scst_judge_scores.jsonl')
+    scst_judge_summary = None
+    if scst_judge_rows:
+        dims = ['visual_consistency', 'food_identification', 'detail_accuracy', 'language_quality']
+        by_arm = {}
+        for r in scst_judge_rows:
+            m = r.get('model')
+            if m:
+                by_arm.setdefault(m, []).append(r)
+        scst_judge_summary = {
+            arm: {d: round(sum(int(x[d]) for x in rows if x.get(d) is not None) / len(rows), 4) for d in dims}
+            for arm, rows in by_arm.items() if rows
+        }
     return {
         'task1_four_model': _read_csv('evaluation/task1_stage2/outputs/v1_v4_test/v1_v2_reevaluation.csv'),
         'task1_v2_repaired': _read_csv('task1/v2_vocab_repaired/comparison.csv'),
         'scst_comparison': _read_csv('experiments/scst/results/comparison.csv'),
         'scst_entity': _read_json('experiments/scst/results/entity_metrics.json'),
+        'scst_judge_summary': scst_judge_summary,
         'task2_summary': _read_json('task2/nutrition/results_repaired_20261123/summary.json'),
         'challenge_omni': _read_json('experiments/nutrition_challenge/challenge_external/results/metrics.json'),
         'challenge_nv': _read_json('experiments/nutrition_challenge/challenge_external/nutritionverse_extension/metrics.json'),

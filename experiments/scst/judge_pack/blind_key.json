@@ -1,0 +1,574 @@
+{
+  "seed": 20261206,
+  "total_images": 30,
+  "unique_candidates": 53,
+  "mapping": [
+    {
+      "candidate_id": "01X",
+      "sample_id": "01",
+      "file_name": "test/Cabbage_soup/Cabbage_soup_00042.jpg",
+      "reference": "A plate of red thick cabbage soup with ingredients of cabbage, tomatoes, potatoes and corned beef",
+      "caption": "a pot of mutton handi with large pieces of mutton, sliced red pepper, and chopped green onion.",
+      "models": [
+        "ce_original",
+        "ce_continued",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "02X",
+      "sample_id": "02",
+      "file_name": "test/Arancini/Arancini_00044.jpg",
+      "reference": "Fried arancini with mozzarella and rice as fillings and served with a small bowl of ketchup.",
+      "caption": "a plate of golden crisp fried chicken with a crispy crust and a few pieces of lemon on the side.",
+      "models": [
+        "ce_original",
+        "ce_continued",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "03X",
+      "sample_id": "03",
+      "file_name": "test/Galbi/Galbi_00045.jpg",
+      "reference": "Two pink galbis with two oval green leaves placed on a stainless steel net.",
+      "caption": "a large piece of unagi fillet cooked with a piece of lettuce and placed on a black rectangular plate",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "03Y",
+      "sample_id": "03",
+      "file_name": "test/Galbi/Galbi_00045.jpg",
+      "reference": "Two pink galbis with two oval green leaves placed on a stainless steel net.",
+      "caption": "a large piece of <UNK> raw meatloaves with <UNK> <UNK> and green leaves",
+      "models": [
+        "ce_original"
+      ]
+    },
+    {
+      "candidate_id": "03Z",
+      "sample_id": "03",
+      "file_name": "test/Galbi/Galbi_00045.jpg",
+      "reference": "Two pink galbis with two oval green leaves placed on a stainless steel net.",
+      "caption": "a large piece of <UNK> ikan bakar with a green leaf on the surface is placed on a black rectangular plate with a green leaf on it.",
+      "models": [
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "04X",
+      "sample_id": "04",
+      "file_name": "test/Es_campur/Es_campur_00048.jpg",
+      "reference": "A glass goblet of Es campur within pink shaved ice garnished with sliced jackfruit, avocado pieces, grass jelly cubes and basil seeds along with a spoon on the top",
+      "caption": "a glass bowl of es campur made with shaved ice, <UNK> and grass <UNK> with a layer of <UNK> <UNK> <UNK> <UNK> <UNK> <UNK> <UNK> <UNK> <UNK> <UNK>",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "04Y",
+      "sample_id": "04",
+      "file_name": "test/Es_campur/Es_campur_00048.jpg",
+      "reference": "A glass goblet of Es campur within pink shaved ice garnished with sliced jackfruit, avocado pieces, grass jelly cubes and basil seeds along with a spoon on the top",
+      "caption": "a transparent glass bowl of es campur with shaved ice and pink tapioca <UNK>",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "05X",
+      "sample_id": "05",
+      "file_name": "test/Dandan_noodles/Dandan_noodles_00040.jpg",
+      "reference": "Two bowls of hot Dandan noodles with meat sauce are sprinkled with a lot of coriander.",
+      "caption": "a bowl of bun rieu with rice noodles, minced pork, chopped green onion, and red chili paste in a white bowl",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "05Y",
+      "sample_id": "05",
+      "file_name": "test/Dandan_noodles/Dandan_noodles_00040.jpg",
+      "reference": "Two bowls of hot Dandan noodles with meat sauce are sprinkled with a lot of coriander.",
+      "caption": "a bowl of bun rieu with rice noodles, minced pork, chopped green onion, and red chili paste in a white bowl with a spoon on the side.",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "06X",
+      "sample_id": "06",
+      "file_name": "test/Cheese_bun/Cheese_bun_00043.jpg",
+      "reference": "A sliced round cheese bun covered with icing sugar and sandwiched with some dried cranberries.",
+      "caption": "two triangular sandwiches with cheese and tomato slices on a wooden board",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "06Y",
+      "sample_id": "06",
+      "file_name": "test/Cheese_bun/Cheese_bun_00043.jpg",
+      "reference": "A sliced round cheese bun covered with icing sugar and sandwiched with some dried cranberries.",
+      "caption": "a piece of bread with a whole wheat bread and some cream on the top",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "07X",
+      "sample_id": "07",
+      "file_name": "test/Bun_rieu/Bun_rieu_00049.jpg",
+      "reference": "On the table is Bun rieu garnished with sliced scallions in a bowl accompanying a plate of herbs and bean sprouts",
+      "caption": "a bowl of bun rieu with rice noodles, chopped tomatoes, sliced tomatoes, sliced mushrooms, and chopped green onion, topped with some chopped green onions.",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "07Y",
+      "sample_id": "07",
+      "file_name": "test/Bun_rieu/Bun_rieu_00049.jpg",
+      "reference": "On the table is Bun rieu garnished with sliced scallions in a bowl accompanying a plate of herbs and bean sprouts",
+      "caption": "a bowl of bun rieu with rice noodles, chopped tomatoes, sliced mushrooms, and chopped green onion, topped with some chopped green onions.",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "08X",
+      "sample_id": "08",
+      "file_name": "test/Stuffed_mushrooms/Stuffed_mushrooms_00049.jpg",
+      "reference": "Black stuffed mushrooms with some meat stuffing inside and covered with a layer of cheese",
+      "caption": "a brown stuffed mushrooms with a thick <UNK> filling of bacon and cheese",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "08Y",
+      "sample_id": "08",
+      "file_name": "test/Stuffed_mushrooms/Stuffed_mushrooms_00049.jpg",
+      "reference": "Black stuffed mushrooms with some meat stuffing inside and covered with a layer of cheese",
+      "caption": "a brown filet mignon with a crispy surface with a crispy surface and some chopped green onions on the top.",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "09X",
+      "sample_id": "09",
+      "file_name": "test/Botifarra/Botifarra_00042.jpg",
+      "reference": "Charred botifarra and white lentils with some seaweed on a white plate",
+      "caption": "a piece of charred apple strudel with a fork on the side",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "09Y",
+      "sample_id": "09",
+      "file_name": "test/Botifarra/Botifarra_00042.jpg",
+      "reference": "Charred botifarra and white lentils with some seaweed on a white plate",
+      "caption": "a piece of brown apple strudel with a brown crust and a scoop of white ice cream on the top.",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "10X",
+      "sample_id": "10",
+      "file_name": "test/Vitello_tonnato/Vitello_tonnato_00049.jpg",
+      "reference": "A Vitello Tonnato dish consists of some thick slices of pink marinated veal in a circle around the edge of the plate, topped with white cheese and some dark-green capers, with some tomatoes and arugula in the middle.",
+      "caption": "a round plate of vitello tonnato prepared using thin slices of veal and topped with sliced tomatoes, garnished with finely chopped cilantro leaves.",
+      "models": [
+        "ce_original",
+        "ce_continued",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "11X",
+      "sample_id": "11",
+      "file_name": "test/Pig's_trotters/Pig's_trotters_00048.jpg",
+      "reference": "A large plate of cubed Pig's trotters, decorated with a small purple flower on the side, and a little parsley leaf",
+      "caption": "a plate of brown pork knuckles with a drizzle of dark brown sauce and a sprig of parsley on top.",
+      "models": [
+        "ce_original",
+        "ce_continued",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "12X",
+      "sample_id": "12",
+      "file_name": "test/Avocado_sauce/Avocado_sauce_00040.jpg",
+      "reference": "a nice bowl of avocado sauce accompanied with fresh green chives and coriander",
+      "caption": "a bowl of avocado sauce with a spoon on the side.",
+      "models": [
+        "ce_original",
+        "ce_continued",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "13X",
+      "sample_id": "13",
+      "file_name": "test/Avocado_fries/Avocado_fries_00044.jpg",
+      "reference": "six pieces of thin avocado fries laid on a ceramic plate",
+      "caption": "a plate of avocado fries with golden crispy skin on a white plate",
+      "models": [
+        "ce_original",
+        "ce_continued",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "14X",
+      "sample_id": "14",
+      "file_name": "test/Brown_stew_chicken/Brown_stew_chicken_00047.jpg",
+      "reference": "brown stew chicken simmered with chicken cut into pieces, onions and Chives in a pot.",
+      "caption": "a pot of brown stew peas with sliced beef and green beans",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "14Y",
+      "sample_id": "14",
+      "file_name": "test/Brown_stew_chicken/Brown_stew_chicken_00047.jpg",
+      "reference": "brown stew chicken simmered with chicken cut into pieces, onions and Chives in a pot.",
+      "caption": "a pot of mutton handi with large chunks of bone-in mutton and green beans",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "15X",
+      "sample_id": "15",
+      "file_name": "test/Curry_Mee/Curry_Mee_00043.jpg",
+      "reference": "A closeup of curry mee made with noodles, meat, Chinese cabbage and beans",
+      "caption": "a bowl of mi quang with shrimp, rice noodles, chicken and pork slices, with a small bowl of rice noodles, a small bowl of rice noodles, a small",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "15Y",
+      "sample_id": "15",
+      "file_name": "test/Curry_Mee/Curry_Mee_00043.jpg",
+      "reference": "A closeup of curry mee made with noodles, meat, Chinese cabbage and beans",
+      "caption": "a bowl of mi quang with shrimp, rice noodles, chicken and pork slices, with a small bowl of soy sauce, a plate of sesame rice noodles, a plate",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "16X",
+      "sample_id": "16",
+      "file_name": "test/Dirty_Rice/Dirty_Rice_00047.jpg",
+      "reference": "Brown original dirty rice including rice, chicken liver and gizzard, onions and bell peppers",
+      "caption": "a plate of fried rice with sliced meat, diced carrots, and chopped green onion.",
+      "models": [
+        "ce_original",
+        "ce_continued",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "17X",
+      "sample_id": "17",
+      "file_name": "test/Shrimp_ball/Shrimp_ball_00041.jpg",
+      "reference": "Four yellow shrimp balls, white noodles, minced meat and bean sprouts dipped in yellow soup and placed in a white round bowl with a pair of chopsticks, a spoon and a white and pink striped handkerchief beside it.",
+      "caption": "a bowl of yellow noodles soup with white noodles, minced pork and some shredded cabbage on the surface.",
+      "models": [
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "17Y",
+      "sample_id": "17",
+      "file_name": "test/Shrimp_ball/Shrimp_ball_00041.jpg",
+      "reference": "Four yellow shrimp balls, white noodles, minced meat and bean sprouts dipped in yellow soup and placed in a white round bowl with a pair of chopsticks, a spoon and a white and pink striped handkerchief beside it.",
+      "caption": "a bowl of noodles soup with white flat noodles, minced pork and pork",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "17Z",
+      "sample_id": "17",
+      "file_name": "test/Shrimp_ball/Shrimp_ball_00041.jpg",
+      "reference": "Four yellow shrimp balls, white noodles, minced meat and bean sprouts dipped in yellow soup and placed in a white round bowl with a pair of chopsticks, a spoon and a white and pink striped handkerchief beside it.",
+      "caption": "a bowl of yellow noodles soup with white flat noodles, minced pork and some shredded pork",
+      "models": [
+        "ce_original"
+      ]
+    },
+    {
+      "candidate_id": "18X",
+      "sample_id": "18",
+      "file_name": "test/kebab/kebab_00043.jpg",
+      "reference": "On the white plate, there are many Kebab made of sticks and meat.",
+      "caption": "a plate of freshly baked aebleflaesk with brown pork belly slices and chopped apple on top.",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "18Y",
+      "sample_id": "18",
+      "file_name": "test/kebab/kebab_00043.jpg",
+      "reference": "On the white plate, there are many Kebab made of sticks and meat.",
+      "caption": "a plate of freshly baked galbi with a lot of dark brown skin",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "19X",
+      "sample_id": "19",
+      "file_name": "test/Arros_negre/Arros_negre_00047.jpg",
+      "reference": "Arros negre added with some shrimps and mussels inside, garnished with red pepper slices.",
+      "caption": "a plate of black arros negre with a whole red pepper on top",
+      "models": [
+        "ce_original",
+        "ce_continued",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "20X",
+      "sample_id": "20",
+      "file_name": "test/Takoyaki/Takoyaki_00049.jpg",
+      "reference": "The clear plastic box contains some Takoyaki sprinkled with teriyaki sauce, salad dressing, and Bonito Flakes.",
+      "caption": "a piece of burnt yellow apple strudel with white ice cream on the top.",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "20Y",
+      "sample_id": "20",
+      "file_name": "test/Takoyaki/Takoyaki_00049.jpg",
+      "reference": "The clear plastic box contains some Takoyaki sprinkled with teriyaki sauce, salad dressing, and Bonito Flakes.",
+      "caption": "a large piece of porchetta with a charred skin and a knife on a blue plate",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "21X",
+      "sample_id": "21",
+      "file_name": "test/Corned_beef_sandwich/Corned_beef_sandwich_00040.jpg",
+      "reference": "Corned beef sandwich prepared using rye bread, corned beef and white sauce, pierced by a pick",
+      "caption": "a piece of <UNK> bread with pink beef and white sesame seeds on top",
+      "models": [
+        "ce_original",
+        "ce_continued",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "22X",
+      "sample_id": "22",
+      "file_name": "test/Stuffed_mushrooms/Stuffed_mushrooms_00046.jpg",
+      "reference": "Many brown stuffed mushrooms are neatly stacked in a transparent glass plate covered with yellow cheese",
+      "caption": "a plate of golden takoyaki made with a mixture of finely chopped spinach and topped with some bonito flakes and finely chopped cilantro leaves.",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "22Y",
+      "sample_id": "22",
+      "file_name": "test/Stuffed_mushrooms/Stuffed_mushrooms_00046.jpg",
+      "reference": "Many brown stuffed mushrooms are neatly stacked in a transparent glass plate covered with yellow cheese",
+      "caption": "a plate of golden pasteis de bacalhaus prepared using <UNK> meat, topped with green spices",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "23X",
+      "sample_id": "23",
+      "file_name": "test/Pig's_ear/Pig's_ear_00048.jpg",
+      "reference": "A plate of sliced Pig's ear with three different dipping sauces on the side",
+      "caption": "a plate of brown pig's ear served with a small bowl of sauce on the side",
+      "models": [
+        "ce_original",
+        "ce_continued",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "24X",
+      "sample_id": "24",
+      "file_name": "test/Curry_goat/Curry_goat_00047.jpg",
+      "reference": "tomato slices, shredded cabbage and curry goat put on a white plate",
+      "caption": "a bowl of mutton handi with large pieces of mutton, sliced garlic, yellow curry powder, yellow potato cubes and white rice.",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "24Y",
+      "sample_id": "24",
+      "file_name": "test/Curry_goat/Curry_goat_00047.jpg",
+      "reference": "tomato slices, shredded cabbage and curry goat put on a white plate",
+      "caption": "a plate of mutton korma with large pieces of mutton, sliced garlic, yellow curry powder, yellow potatoes and yellow <UNK>",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "25X",
+      "sample_id": "25",
+      "file_name": "test/Profiterole/Profiterole_00041.jpg",
+      "reference": "light yellow profiteroles filled with white cream inside the batter and sprinkled with a dusting of powdered sugar on top",
+      "caption": "a basket of freshly baked almond biscuits with sugar powder on the surface.",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "25Y",
+      "sample_id": "25",
+      "file_name": "test/Profiterole/Profiterole_00041.jpg",
+      "reference": "light yellow profiteroles filled with white cream inside the batter and sprinkled with a dusting of powdered sugar on top",
+      "caption": "a basket of freshly baked paczki with sugar powder on the surface.",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "26X",
+      "sample_id": "26",
+      "file_name": "test/Vindaloo/Vindaloo_00049.jpg",
+      "reference": "In a small silver bowl with gold-colored handles, Vindaloo is made with carrots, chicken, and coriander.",
+      "caption": "a bowl of curry rice with some diced carrots, some coriander leaves and a piece of coriander leaf on it.",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "26Y",
+      "sample_id": "26",
+      "file_name": "test/Vindaloo/Vindaloo_00049.jpg",
+      "reference": "In a small silver bowl with gold-colored handles, Vindaloo is made with carrots, chicken, and coriander.",
+      "caption": "a bowl of curry rice with yellow rice, some red pepper pieces, some coriander leaves and a piece of coriander leaf on it.",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "27X",
+      "sample_id": "27",
+      "file_name": "test/Ginger_beef/Ginger_beef_00040.jpg",
+      "reference": "a pan of ginger beef stir-fried with beef strips, ginger and green onions, seasoned with red chili",
+      "caption": "a bowl of char kway teow with bean sprouts, eggs, and <UNK>",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "27Y",
+      "sample_id": "27",
+      "file_name": "test/Ginger_beef/Ginger_beef_00040.jpg",
+      "reference": "a pan of ginger beef stir-fried with beef strips, ginger and green onions, seasoned with red chili",
+      "caption": "a bowl of butadon with sliced pork, sliced pork and sliced pork in a black bowl",
+      "models": [
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "27Z",
+      "sample_id": "27",
+      "file_name": "test/Ginger_beef/Ginger_beef_00040.jpg",
+      "reference": "a pan of ginger beef stir-fried with beef strips, ginger and green onions, seasoned with red chili",
+      "caption": "a bowl of butadon with sliced pork, sliced pork and sliced pork in a bowl",
+      "models": [
+        "ce_original"
+      ]
+    },
+    {
+      "candidate_id": "28X",
+      "sample_id": "28",
+      "file_name": "test/Almond_biscuit/Almond_biscuit_00043.jpg",
+      "reference": "Big thin round almond biscuits baked brown and stacked on a square white plate.",
+      "caption": "a stack of corn tortillas stacked together with a layer of <UNK>",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "28Y",
+      "sample_id": "28",
+      "file_name": "test/Almond_biscuit/Almond_biscuit_00043.jpg",
+      "reference": "Big thin round almond biscuits baked brown and stacked on a square white plate.",
+      "caption": "a <UNK> of <UNK> corn dogs made with <UNK> <UNK> <UNK> <UNK> <UNK>",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "29X",
+      "sample_id": "29",
+      "file_name": "test/Chicken_nugget/Chicken_nugget_00047.jpg",
+      "reference": "chicken nuggets coated in bread crumbs, crispy after fried, are served with a glass of mango salsa",
+      "caption": "some golden chicken nuggets are stacked up together, with a small bowl of yellow sauce and a small bowl of yellow curry mee.",
+      "models": [
+        "ce_continued"
+      ]
+    },
+    {
+      "candidate_id": "29Y",
+      "sample_id": "29",
+      "file_name": "test/Chicken_nugget/Chicken_nugget_00047.jpg",
+      "reference": "chicken nuggets coated in bread crumbs, crispy after fried, are served with a glass of mango salsa",
+      "caption": "a plate of golden chicken nuggets with a crispy crust and a glass of yellow lemon juice next to it",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "30X",
+      "sample_id": "30",
+      "file_name": "test/Pineapple_tart/Pineapple_tart_00044.jpg",
+      "reference": "A roasted golden pineapple tart, the surface is made into a hollow pattern by crossing four loaves of bread strips, and full some pineapple sauce in the middle",
+      "caption": "a pile of golden brown <UNK> with a few white flowers on the side",
+      "models": [
+        "ce_original",
+        "scst"
+      ]
+    },
+    {
+      "candidate_id": "30Y",
+      "sample_id": "30",
+      "file_name": "test/Pineapple_tart/Pineapple_tart_00044.jpg",
+      "reference": "A roasted golden pineapple tart, the surface is made into a hollow pattern by crossing four loaves of bread strips, and full some pineapple sauce in the middle",
+      "caption": "a pile of golden fried cheese fries with a crispy surface",
+      "models": [
+        "ce_continued"
+      ]
+    }
+  ]
+}

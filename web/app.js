@@ -337,8 +337,17 @@
     $('live-trust-body').hidden = true;
     const c = state.currentCase;
     if (state.currentCapIdx === -1) {
-      $('j-vis').textContent = '—'; $('j-id').textContent = '—'; $('j-det').textContent = '—'; $('j-lang').textContent = '—';
-      $('trust-note').textContent = 'SCST 尚待多模态 Judge 执行评分，不复用旧四模型分数。';
+      const sj = c && c.scst && c.scst.judge_scores;
+      if (sj) {
+        $('j-vis').textContent = sj.visual_consistency ?? '—';
+        $('j-id').textContent = sj.food_identification ?? '—';
+        $('j-det').textContent = sj.detail_accuracy ?? '—';
+        $('j-lang').textContent = sj.language_quality ?? '—';
+        $('trust-note').textContent = 'DeepSeek V4.1 Flash 盲评分数（SCST 独立评测结果）。';
+      } else {
+        $('j-vis').textContent = '—'; $('j-id').textContent = '—'; $('j-det').textContent = '—'; $('j-lang').textContent = '—';
+        $('trust-note').textContent = 'SCST 尚待多模态 Judge 执行评分，不复用旧四模型分数。';
+      }
     } else if (c && c.captions && c.captions[state.currentCapIdx]) {
       const sc = c.captions[state.currentCapIdx].scores || {};
       $('j-vis').textContent = sc.visual_consistency ?? '—';
@@ -751,9 +760,14 @@
         ]);
     }
     if (exp.judge_means && exp.judge_means.length) {
+      const judgeRows = exp.judge_means.map((r) => [r['Caption 模型'], r['视觉一致性'], r['食物识别准确性'], r['细节准确性'], r['语言质量']]);
+      if (exp.scst_judge_summary) {
+        for (const [arm, sc] of Object.entries(exp.scst_judge_summary)) {
+          judgeRows.push([`SCST对照 · ${arm}`, sc.visual_consistency, sc.food_identification, sc.detail_accuracy, sc.language_quality]);
+        }
+      }
       addCard('选做二 · LLM-as-Judge 四维均分 (n=30)', 'DeepSeek V4.1 Flash 盲评，四维分开报告不加总',
-        ['模型', '视觉', '识别', '细节', '语言'],
-        exp.judge_means.map((r) => [r['Caption 模型'], r['视觉一致性'], r['食物识别准确性'], r['细节准确性'], r['语言质量']]));
+        ['模型', '视觉', '识别', '细节', '语言'], judgeRows);
     }
     if (exp.rerank_pool && exp.rerank_pool.methods) {
       const m = exp.rerank_pool.methods;
