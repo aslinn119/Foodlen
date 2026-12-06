@@ -19,6 +19,7 @@
     livePreviewURL: null,
     liveData: { caption: null, nutrition: null, interval: null },
     offlineLiveInterval: null,
+    intervalReqToken: 0,
     busy: false,
     lastExportObj: null,
   };
@@ -123,6 +124,7 @@
     state.currentCase = c;
     state.showHeatmapOnMain = false;
     state.offlineLiveInterval = null;
+    state.intervalReqToken += 1;
     $('btn-rerun').hidden = true;
     $('cap-footnote').hidden = true;
     $('stage-overlay-pill').hidden = true;
@@ -149,9 +151,9 @@
     state.currentAttnIdx = idx;
     state.trustMode = 'attn';
     state.showHeatmapOnMain = true;
-    if (!state.currentCase && state.cases.judge_cases.length) {
-      state.currentCase = state.cases.judge_cases[0];
-    }
+    state.offlineLiveInterval = null;
+    state.intervalReqToken += 1;
+    state.currentCase = null;
     $('img-stage').classList.add('contain');
     $('main-img').src = `/api/offline/asset?id=${encodeURIComponent(a.asset_id)}`;
     $('stage-overlay-pill').hidden = false;
@@ -164,7 +166,15 @@
     $('caption-text').textContent = a.caption;
     $('caption-zh').textContent = a.caption_zh ? `参考译文：${a.caption_zh}` : '';
     $('caption-zh').hidden = !a.caption_zh;
-    $('ing-chips').replaceChildren();
+    $('ing-chips').innerHTML = '<span class="fast-mode-note">独立注意力样例 · 无同图 Task2 营养数据</span>';
+    $('btn-live-interval').hidden = true;
+    $('conformal-badge').textContent = 'Split Conformal · 无同图数据';
+    $('nut-sub').textContent = '独立 V2 注意力样例，未关联 Task2 营养与区间数据';
+    $('kpi-cal').textContent = '—'; $('kpi-cal-range').textContent = '—';
+    $('kpi-wt').textContent = '—'; $('kpi-wt-range').textContent = '—';
+    $('kpi-pro').textContent = '—'; $('kpi-pro-range').textContent = '—';
+    renderBar('fat', '脂肪', null, null, null, 100);
+    renderBar('carb', '碳水', null, null, null, 120);
     state.lastExportObj = { source: 'offline_attention_example', ...a };
     renderTrustPanel();
     switchView('analyze');
@@ -211,12 +221,16 @@
       $('caption-text').textContent = c.scst.scst;
       $('caption-zh').textContent = c.scst.scst_zh ? `参考译文：${c.scst.scst_zh}` : '';
       $('caption-zh').hidden = !c.scst.scst_zh;
-    } else {
+    } else if (c.captions && c.captions.length) {
       const cap = c.captions[state.currentCapIdx] || c.captions[0];
       $('cap-model-pill').textContent = `生成描述 · ${cap.model.split(' ')[0]}`;
       $('caption-text').textContent = cap.text;
       $('caption-zh').textContent = cap.text_zh ? `参考译文：${cap.text_zh}` : '';
       $('caption-zh').hidden = !cap.text_zh;
+    } else {
+      $('cap-model-pill').textContent = '生成描述 · 暂无';
+      $('caption-text').textContent = '当前样例暂无离线描述记录';
+      $('caption-zh').hidden = true;
     }
 
     const chips = $('ing-chips');
@@ -441,8 +455,14 @@
   async function callPredict(task, model, device, fileObj) {
     const q = new URLSearchParams({ task, model, device, name: fileObj.name });
     const res = await fetch('/api/predict?' + q, { method: 'POST', body: fileObj });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || `${task} 推理失败`);
+    const raw = await res.text();
+    let data = null;
+    try {
+      data = raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      throw new Error(`${task} 服务返回非 JSON 响应 (HTTP ${res.status})`);
+    }
+    if (!res.ok) throw new Error((data && data.error) || `${task} 推理失败 (HTTP ${res.status})`);
     return data;
   }
 
@@ -450,6 +470,7 @@
     if (state.busy || !f) return;
     if (f.size > 12 * 1024 * 1024) { setBanner('图片不能超过 12 MB', true); return; }
     state.mode = 'live';
+    state.intervalReqToken += 1;
     state.liveFile = f;
     state.liveData = { caption: null, nutrition: null, interval: null };
     if (state.livePreviewURL) URL.revokeObjectURL(state.livePreviewURL);
@@ -589,15 +610,25 @@
   $('btn-live-interval').onclick = async () => {
     if (state.busy || !state.currentCase) return;
     const ivModel = firstReady('interval', 'clip');
-    if (!ivModel) { setBanner('区间模型未配置', true); return; }
+    if (!ivModel) { setBanner('区间模型暂未就绪', true); return; }
+    const token = ++state.intervalReqToken;
+    const targetCaseId = state.currentCase.id;
+    const assetId = state.currentCase.asset_id;
     state.busy = true;
     $('btn-live-interval').disabled = true;
+    $('btn-upload').disabled = true;
+    $('btn-sample').disabled = true;
+    $('btn-rerun').disabled = true;
     setBanner(`正在对离线样例实时计算 90% 区间 (${ivModel})…`, false, true);
     try {
-      const imgRes = await fetch(`/api/offline/asset?id=${encodeURIComponent(state.currentCase.asset_id)}`);
+      const imgRes = await fetch(`/api/offline/asset?id=${encodeURIComponent(assetId)}`);
+      if (!imgRes.ok) throw new Error(`离线样例图片加载失败 (HTTP ${imgRes.status})`);
       const blob = await imgRes.blob();
-      const f = new File([blob], `${state.currentCase.id}.jpg`, { type: 'image/jpeg' });
+      const f = new File([blob], `${targetCaseId}.jpg`, { type: 'image/jpeg' });
       const ivData = await callPredict('interval', ivModel, $('sel-device').value, f);
+      if (state.mode !== 'offline' || !state.currentCase || state.currentCase.id !== targetCaseId || state.intervalReqToken !== token) {
+        return;
+      }
       state.offlineLiveInterval = ivData;
       renderOfflineNutrition();
       state.lastExportObj = { source: 'offline_case_with_live_interval', case: state.currentCase, live_interval: ivData };
@@ -608,6 +639,9 @@
     } finally {
       state.busy = false;
       $('btn-live-interval').disabled = false;
+      $('btn-upload').disabled = false;
+      $('btn-sample').disabled = false;
+      $('btn-rerun').disabled = false;
     }
   };
 
@@ -755,24 +789,28 @@
   };
 
   /* ---------- Init ---------- */
+  async function safeFetchJson(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url} (HTTP ${r.status})`);
+    return r.json();
+  }
+
   async function init() {
-    try {
-      const [modelsRes, casesRes, expRes] = await Promise.all([
-        fetch('/api/models').then((r) => r.json()),
-        fetch('/api/offline/cases').then((r) => r.json()),
-        fetch('/api/offline/experiments').then((r) => r.json()),
-      ]);
-      state.catalog = modelsRes;
-      state.cases = casesRes;
-      state.experiments = expRes;
-      populateSelects();
-      renderGallery();
-      renderExperiments();
-      const best = pickBestDefaultCase();
-      if (best) loadOfflineJudgeCase(best);
-    } catch (e) {
-      setBanner('加载工作台数据失败：' + e.message, true);
-    }
+    const [mRes, cRes, eRes] = await Promise.allSettled([
+      safeFetchJson('/api/models'),
+      safeFetchJson('/api/offline/cases'),
+      safeFetchJson('/api/offline/experiments'),
+    ]);
+    const errs = [];
+    if (mRes.status === 'fulfilled') { state.catalog = mRes.value; populateSelects(); } else errs.push(mRes.reason.message);
+    if (cRes.status === 'fulfilled') { state.cases = cRes.value; } else errs.push(cRes.reason.message);
+    if (eRes.status === 'fulfilled') { state.experiments = eRes.value; } else errs.push(eRes.reason.message);
+
+    renderGallery();
+    renderExperiments();
+    const best = pickBestDefaultCase();
+    if (best) loadOfflineJudgeCase(best);
+    if (errs.length) setBanner(`部分接口加载异常：${errs.join('；')}`, true);
   }
 
   init();

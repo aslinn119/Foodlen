@@ -53,22 +53,36 @@ ASSET_WHITELIST = build_asset_whitelist()
 
 def _read_json(rel_path):
     p = REPO / rel_path
-    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text(encoding='utf-8'))
+    except Exception as exc:
+        print(f'[WARN] Failed to read JSON {rel_path}: {exc}', file=sys.stderr, flush=True)
+        return None
 
 
 def _read_jsonl(rel_path):
     p = REPO / rel_path
     if not p.exists():
         return []
-    return [json.loads(line) for line in p.read_text(encoding='utf-8').splitlines() if line.strip()]
+    try:
+        return [json.loads(line) for line in p.read_text(encoding='utf-8').splitlines() if line.strip()]
+    except Exception as exc:
+        print(f'[WARN] Failed to read JSONL {rel_path}: {exc}', file=sys.stderr, flush=True)
+        return []
 
 
 def _read_csv(rel_path):
     p = REPO / rel_path
     if not p.exists():
         return []
-    with p.open('r', encoding='utf-8-sig', newline='') as f:
-        return list(csv.DictReader(f))
+    try:
+        with p.open('r', encoding='utf-8-sig', newline='') as f:
+            return list(csv.DictReader(f))
+    except Exception as exc:
+        print(f'[WARN] Failed to read CSV {rel_path}: {exc}', file=sys.stderr, flush=True)
+        return []
 
 
 def _translate_offline_caption(text, exact_map):
@@ -302,6 +316,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header('Content-Type', ctype)
         self.send_header('Content-Length', str(len(data)))
+        self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.end_headers()
         self.wfile.write(data)
