@@ -314,7 +314,8 @@ button { cursor: pointer; }
 }
 .ingredients-footer {
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #F0EEE8;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -327,6 +328,17 @@ button { cursor: pointer; }
   gap: 6px;
   flex: 1;
   min-width: 0;
+}
+.fast-mode-note {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cap-footnote {
+  font-size: 11px;
+  color: var(--muted);
 }
 #btn-json {
   flex-shrink: 0;

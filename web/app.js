@@ -124,6 +124,7 @@
     state.showHeatmapOnMain = false;
     state.offlineLiveInterval = null;
     $('btn-rerun').hidden = true;
+    $('cap-footnote').hidden = true;
     $('stage-overlay-pill').hidden = true;
     $('img-stage').classList.remove('contain');
     $('main-img').src = `/api/offline/asset?id=${encodeURIComponent(c.asset_id)}`;
@@ -158,6 +159,7 @@
     $('source-line').textContent = `注意力样例 ${a.sample_name} · ${a.coordinates}`;
     $('dish-title').textContent = a.category_zh ? `${a.category_zh} · ${a.category}` : a.category;
     $('cap-model-pill').textContent = '生成描述 · V2 注意力样例';
+    $('cap-footnote').hidden = true;
     $('cap-switcher').replaceChildren();
     $('caption-text').textContent = a.caption;
     $('caption-zh').textContent = a.caption_zh ? `参考译文：${a.caption_zh}` : '';
@@ -459,11 +461,12 @@
     $('source-line').textContent = `实时上传 (${f.name}) · source=live_inference`;
     $('dish-title').textContent = '正在分析食物图像…';
     $('cap-model-pill').textContent = '等待模型推理';
+    $('cap-footnote').hidden = false;
     $('caption-text').textContent = '正在准备实时推理…';
     $('caption-zh').hidden = true;
     $('caption-zh').textContent = '';
     $('cap-switcher').replaceChildren();
-    $('ing-chips').innerHTML = '<span class="card-sub">等待实时营养模型输出…</span>';
+    $('ing-chips').innerHTML = '<span class="fast-mode-note">正在等待实时模型输出…</span>';
     $('btn-live-interval').hidden = true;
     $('btn-rerun').hidden = false;
 
@@ -495,8 +498,9 @@
       if (!capModel && !nutModel && !ivModel) {
         $('dish-title').textContent = '实时推理暂未就绪';
         $('cap-model-pill').textContent = '实时推理未加载';
+        $('cap-footnote').hidden = true;
         $('caption-text').textContent = '当前演示环境未加载实时模型权重，可切换至「评测案例」查看完整离线评测结果。';
-        $('ing-chips').innerHTML = '<span class="muted-pill">当前为离线演示环境，完整食材拆分见「评测案例」</span>';
+        $('ing-chips').innerHTML = '<span class="fast-mode-note">离线演示模式 · 完整实验见「评测案例」</span>';
         $('conformal-badge').textContent = 'Split Conformal · 待加载';
         $('nut-sub').textContent = '实时营养与区间模型暂未就绪，可在「评测案例」查看定量实验';
         state.lastExportObj = { source: 'live_inference', filename: f.name, error: '实时模型权重未就绪' };
@@ -512,9 +516,11 @@
         const capRes = await callPredict('caption', capModel, dev, f);
         state.liveData.caption = capRes;
         $('cap-model-pill').textContent = `生成描述 · ${capModel.toUpperCase()}`;
+        $('cap-footnote').hidden = false;
         $('caption-text').textContent = capRes.result.caption;
       } else {
         $('cap-model-pill').textContent = '描述模型未加载';
+        $('cap-footnote').hidden = true;
         $('caption-text').textContent = '当前未加载英文描述模型权重，以下展示营养与区间分析结果。';
       }
 
@@ -537,7 +543,9 @@
         renderBar('fat', '脂肪', n.fat_g, null, null, 100);
         renderBar('carb', '碳水', n.carbohydrate_g, null, null, 120);
       } else {
-        $('ing-chips').innerHTML = '<span class="muted-pill">当前为快速实时模式（描述 + 90% 营养区间），完整食材拆分见「评测案例」</span>';
+        const capTag = capModel ? capModel.toUpperCase() : '描述';
+        const ivTag = ivModel === 'clip' ? 'Omni CLIP' : (ivModel || '区间');
+        $('ing-chips').innerHTML = `<span class="fast-mode-note">快速模式 · ${capTag} 描述 + ${ivTag} 区间</span>`;
         $('nut-sub').textContent = '当前展示实时营养点估计与 90% 区间（逐字段 90% 为校准目标）';
       }
 
