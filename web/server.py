@@ -1,5 +1,5 @@
 """Local-only FoodLens HTTP service. No model weights or arbitrary local files are public routes."""
-import argparse, csv, hashlib, io, json, subprocess, sys, tempfile, threading, time
+import argparse, csv, hashlib, io, json, os, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -407,6 +407,11 @@ class Handler(BaseHTTPRequestHandler):
                     path = Path(directory) / 'input.image'
                     path.write_bytes(data)
                     request = {'config': self.server.cfg, 'image': str(path), 'task': task, 'model': model, 'device': device}
+                    env = os.environ.copy()
+                    env.setdefault('KMP_DUPLICATE_LIB_OK', 'TRUE')
+                    torch_home = self.server.cfg.get('torch_home')
+                    if torch_home:
+                        env.setdefault('TORCH_HOME', str(torch_home))
                     start = time.perf_counter()
                     result = subprocess.run(
                         [self.server.cfg.get('python', sys.executable), '-X', 'utf8', str(ROOT / 'worker.py')],
@@ -415,6 +420,7 @@ class Handler(BaseHTTPRequestHandler):
                         encoding='utf-8',
                         stdout=subprocess.PIPE,
                         stderr=subprocess.PIPE,
+                        env=env,
                         timeout=180,
                     )
                     if result.returncode:
