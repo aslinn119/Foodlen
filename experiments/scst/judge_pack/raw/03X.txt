@@ -1,0 +1,28 @@
+{
+  "candidate_id": "03X",
+  "visual_consistency": 1,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "图中是两块肉放在不锈钢烤网上，而描述为一块放在黑色长方形盘子上，数量与承载体均严重冲突。",
+    "food_identification": "将生烤牛排骨（galbi）误判为熟鳗鱼片（unagi fillet cooked），主体完全错误。",
+    "detail_accuracy": "将两片长条状平滑绿叶误称为一片生菜（lettuce），且未体现肉的生鲜状态与斜切花刀纹理。",
+    "language_quality": "语句完整流畅，无重复或<UNK>。"
+  },
+  "explicit_conflicts": [
+    "数量为两块而非一块（a large piece）",
+    "承载体为不锈钢烤网（下方有炭火）而非黑色长方形盘子",
+    "主体为生鲜带花刀的红肉而非cooked unagi fillet（熟鳗鱼片）",
+    "叶片为两片长条平滑绿叶而非一片生菜（a piece of lettuce）"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "肉表面的斜切花刀纹理",
+    "烤网下方的火光"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "unagi fillet",
+    "lettuce"
+  ]
+}

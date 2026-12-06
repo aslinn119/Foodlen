@@ -1,0 +1,28 @@
+{
+  "candidate_id": "02X",
+  "visual_consistency": 2,
+  "food_identification": 1,
+  "detail_accuracy": 2,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "图中为三个炸饭团（其中一只切开露出内馅）及右下角一小碗红色蘸酱，未见盘子和柠檬块，摆放与配角不符。",
+    "food_identification": "将炸饭团（arancini）完全误判为fried chicken（炸鸡），主体类别错误。",
+    "detail_accuracy": "金黄酥脆外壳的描述符合外观，但主体与柠檬配料错误，且遗漏了切开后清晰可见的黄色米饭、融化白奶酪、绿色香草碎和红色蘸酱。",
+    "language_quality": "语法正确，表达流畅，无重复。"
+  },
+  "explicit_conflicts": [
+    "主体是炸饭团而非fried chicken（炸鸡）",
+    "旁边是一小碗红色酱汁而非柠檬块"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "切开饭团露出的黄色米饭内馅",
+    "融化的白色奶酪",
+    "绿色香草碎",
+    "一小碗红色蘸酱"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "fried chicken",
+    "pieces of lemon"
+  ]
+}

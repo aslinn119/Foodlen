@@ -1,0 +1,22 @@
+{
+  "candidate_id": "19X",
+  "visual_consistency": 4,
+  "food_identification": 5,
+  "detail_accuracy": 3,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "黑色墨鱼饭的整体画面相符，但顶部红椒形态描述有误。",
+    "food_identification": "准确识别出西班牙墨鱼海鲜饭(black arros negre)。",
+    "detail_accuracy": "遗漏了顶部非常显眼的三只大虾和两侧的青口贝，且将红椒条说成整颗红椒。",
+    "language_quality": "表达简洁流畅，无语法或重复问题。"
+  },
+  "explicit_conflicts": [
+    "a whole red pepper与图中红椒条/丝不符"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "三只整虾",
+    "青口贝/贻贝"
+  ],
+  "suspected_ingredient_hallucinations": []
+}

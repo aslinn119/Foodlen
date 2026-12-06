@@ -1,0 +1,26 @@
+{
+  "candidate_id": "25X",
+  "visual_consistency": 2,
+  "food_identification": 1,
+  "detail_accuracy": 2,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "泡芙放在金属网格晾架上，并非篮子（basket）中。",
+    "food_identification": "将奶油泡芙错误识别为杏仁饼干（almond biscuits）。",
+    "detail_accuracy": "正确提及表面糖粉，但完全遗漏流出的白色奶油馅，且杏仁与饼干均与画面不符。",
+    "language_quality": "英文句子流畅自然。"
+  },
+  "explicit_conflicts": [
+    "a basket (image shows a metal wire cooling rack, not a basket)",
+    "almond biscuits (image shows round choux pastry profiteroles/cream puffs, not biscuits)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "white/pale-yellow cream filling oozing out",
+    "metal wire cooling rack"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "almond",
+    "biscuits"
+  ]
+}

@@ -343,7 +343,7 @@
         $('j-id').textContent = sj.food_identification ?? '—';
         $('j-det').textContent = sj.detail_accuracy ?? '—';
         $('j-lang').textContent = sj.language_quality ?? '—';
-        $('trust-note').textContent = 'DeepSeek V4.1 Flash 盲评分数（SCST 独立评测结果）。';
+        $('trust-note').textContent = 'Gemini 4 Hydrogen (Medium) 视觉子 Agent 盲评（SCST 三臂独立口径，与原 DeepSeek V4.1 Flash 四模型分开对比）。';
       } else {
         $('j-vis').textContent = '—'; $('j-id').textContent = '—'; $('j-det').textContent = '—'; $('j-lang').textContent = '—';
         $('trust-note').textContent = 'SCST 尚待多模态 Judge 执行评分，不复用旧四模型分数。';
@@ -761,13 +761,16 @@
     }
     if (exp.judge_means && exp.judge_means.length) {
       const judgeRows = exp.judge_means.map((r) => [r['Caption 模型'], r['视觉一致性'], r['食物识别准确性'], r['细节准确性'], r['语言质量']]);
-      if (exp.scst_judge_summary) {
-        for (const [arm, sc] of Object.entries(exp.scst_judge_summary)) {
-          judgeRows.push([`SCST对照 · ${arm}`, sc.visual_consistency, sc.food_identification, sc.detail_accuracy, sc.language_quality]);
-        }
-      }
-      addCard('选做二 · LLM-as-Judge 四维均分 (n=30)', 'DeepSeek V4.1 Flash 盲评，四维分开报告不加总',
+      addCard('选做二 · 四模型 LLM-as-Judge 四维均分 (n=30)', 'DeepSeek V4.1 Flash 1017 盲评，四维分开报告不加总',
         ['模型', '视觉', '识别', '细节', '语言'], judgeRows);
+    }
+    if (exp.scst_judge_summary) {
+      const armNames = { ce_original: 'CE 原版 (ce_original)', ce_continued: 'CE 续训 (ce_continued)', scst: 'SCST 强化学习 (scst)' };
+      const scstJudgeRows = Object.entries(exp.scst_judge_summary).map(([arm, sc]) => [
+        armNames[arm] || arm, sc.visual_consistency, sc.food_identification, sc.detail_accuracy, sc.language_quality,
+      ]);
+      addCard('选做二 · SCST 三臂对照盲评均分 (n=30)', 'Gemini 4 Hydrogen (Medium) 视觉子 Agent 盲评（与原 DeepSeek 四模型不同裁判，口径分开对比）',
+        ['模型臂', '视觉', '识别', '细节', '语言'], scstJudgeRows);
     }
     if (exp.rerank_pool && exp.rerank_pool.methods) {
       const m = exp.rerank_pool.methods;

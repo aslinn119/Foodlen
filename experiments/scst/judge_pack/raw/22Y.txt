@@ -1,0 +1,29 @@
+{
+  "candidate_id": "22Y",
+  "visual_consistency": 3,
+  "food_identification": 1,
+  "detail_accuracy": 2,
+  "language_quality": 3,
+  "reasons": {
+    "visual_consistency": "提到了盘装，但未反映透明玻璃盘与带馅烤蘑菇的整体形态。",
+    "food_identification": "将酿蘑菇错误识别为葡式炸鳕鱼饼（pasteis de bacalhaus）。",
+    "detail_accuracy": "顶部绿色香料与香葱碎略接近，但主体颜色、食材与融化奶酪均不准确且遗漏明显。",
+    "language_quality": "句中出现<UNK>标记，其余表达通顺。"
+  },
+  "explicit_conflicts": [
+    "pasteis de bacalhaus (image shows brown stuffed mushrooms)",
+    "golden (mushroom caps are dark brown, not golden fried croquettes)"
+  ],
+  "unverifiable_from_image": [
+    "<UNK> meat"
+  ],
+  "visible_but_omitted": [
+    "brown stuffed mushrooms",
+    "melted yellow-orange cheese",
+    "transparent glass plate"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "pasteis de bacalhaus",
+    "<UNK> meat"
+  ]
+}

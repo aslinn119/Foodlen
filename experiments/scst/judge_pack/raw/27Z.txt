@@ -1,0 +1,28 @@
+{
+  "candidate_id": "27Z",
+  "visual_consistency": 2,
+  "food_identification": 2,
+  "detail_accuracy": 2,
+  "language_quality": 1,
+  "reasons": {
+    "visual_consistency": "将平底锅误认为碗，且无盖饭摆盘。",
+    "food_identification": "误判为日式豚丼(butadon)，实际是姜丝炒牛肉。",
+    "detail_accuracy": "误称为猪肉片，遗漏姜丝、葱段、红辣椒和木铲。",
+    "language_quality": "严重重复（sliced pork, sliced pork and sliced pork），且出现a bowl ... in a bowl的语病。"
+  },
+  "explicit_conflicts": [
+    "容器是平底锅而非碗(bowl)",
+    "菜品并非日式豚丼(butadon)，图中无米饭"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "姜丝",
+    "葱段",
+    "红辣椒碎",
+    "木铲/勺"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "豚丼/米饭(butadon)",
+    "猪肉片(sliced pork)"
+  ]
+}

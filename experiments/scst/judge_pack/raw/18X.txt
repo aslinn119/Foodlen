@@ -1,0 +1,28 @@
+{
+  "candidate_id": "18X",
+  "visual_consistency": 2,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "仅盘装这一形式相符，整体菜品形态与烤串摆放完全不符。",
+    "food_identification": "主体严重错误，将烤肉串误识别为丹麦苹果五花肉(aebleflaesk)。",
+    "detail_accuracy": "完全未提及签子与肉串，虚构了五花肉片和切碎苹果。",
+    "language_quality": "英文表达流畅自然，无语法问题。"
+  },
+  "explicit_conflicts": [
+    "主体为烤肉串而非aebleflaesk",
+    "图中无五花肉片(pork belly slices)",
+    "图中无切碎苹果(chopped apple)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "竹签/木签烤肉串",
+    "白色长方盘"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "aebleflaesk",
+    "pork belly slices",
+    "chopped apple"
+  ]
+}

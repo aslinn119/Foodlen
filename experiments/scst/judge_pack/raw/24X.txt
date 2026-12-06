@@ -1,0 +1,30 @@
+{
+  "candidate_id": "24X",
+  "visual_consistency": 2,
+  "food_identification": 4,
+  "detail_accuracy": 2,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "错将白色平盘描述为碗，且凭空加上了画面中并不存在的白米饭。",
+    "food_identification": "识别为羊肉咖喱（mutton handi），与咖喱山羊肉高度接近。",
+    "detail_accuracy": "大块羊肉和黄色咖喱符合，但幻觉出白米饭和蒜片，且遗漏盘边显眼的红番茄片与卷心菜丝。",
+    "language_quality": "英文表达流畅，无重复或乱码。"
+  },
+  "explicit_conflicts": [
+    "a bowl (image shows a flat white plate)",
+    "white rice (no rice is visible on the plate)"
+  ],
+  "unverifiable_from_image": [
+    "sliced garlic",
+    "yellow potato cubes"
+  ],
+  "visible_but_omitted": [
+    "red tomato slices",
+    "shredded cabbage",
+    "white plate"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "white rice",
+    "sliced garlic"
+  ]
+}

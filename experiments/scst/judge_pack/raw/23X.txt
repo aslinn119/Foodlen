@@ -1,0 +1,24 @@
+{
+  "candidate_id": "23X",
+  "visual_consistency": 4,
+  "food_identification": 5,
+  "detail_accuracy": 3,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "整体描述了一盘猪耳配侧边蘸料，但实际为带三个凹槽的白色分格盘而非小碗。",
+    "food_identification": "准确识别出猪耳（pig's ear）。",
+    "detail_accuracy": "正确说出棕色猪耳，但将三种蘸料误说成一小碗酱，且遗漏切片整齐码放与绿叶点缀。",
+    "language_quality": "英文流畅自然，无重复或语法问题。"
+  },
+  "explicit_conflicts": [
+    "a small bowl of sauce (image shows three different dipping sauces in built-in plate compartments, not a single small bowl)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "sliced and neatly arranged pig's ear",
+    "three distinct dipping sauces (red chili oil, dark sauce, pale sauce)",
+    "white divided rectangular plate",
+    "green leaf garnish"
+  ],
+  "suspected_ingredient_hallucinations": []
+}

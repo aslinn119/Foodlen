@@ -1,0 +1,26 @@
+{
+  "candidate_id": "26X",
+  "visual_consistency": 3,
+  "food_identification": 3,
+  "detail_accuracy": 3,
+  "language_quality": 3,
+  "reasons": {
+    "visual_consistency": "碗装咖喱及顶部香菜的整体画面符合，但碗中并无米饭，且遗漏了金属双耳小碗的特征。",
+    "food_identification": "识别出咖喱类别，但误称为咖喱饭(curry rice)，实际为无米饭的咖喱炖菜。",
+    "detail_accuracy": "香菜叶准确，有胡萝卜但为厚块而非切丁(diced)，且遗漏了花椰菜和肉块。",
+    "language_quality": "末尾出现冗余别扭的重复表达（some coriander leaves and a piece of coriander leaf on it）。"
+  },
+  "explicit_conflicts": [
+    "图中碗里只有咖喱炖菜，没有米饭(curry rice)",
+    "胡萝卜为厚片/块状而非切丁(diced carrots)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "花椰菜",
+    "肉块/鸡肉",
+    "带金色双耳的银色小碗"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "米饭(rice)"
+  ]
+}

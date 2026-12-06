@@ -1,0 +1,25 @@
+{
+  "candidate_id": "07X",
+  "visual_consistency": 4,
+  "food_identification": 5,
+  "detail_accuracy": 3,
+  "language_quality": 2,
+  "reasons": {
+    "visual_consistency": "准确描述了一碗汤粉，仅遗漏旁边配菜盘中的香草与豆芽。",
+    "food_identification": "准确识别出越南蟹肉番茄米粉（bun rieu）及米粉。",
+    "detail_accuracy": "番茄和葱花可见，但蘑菇片无法确认，且遗漏卷曲绿菜、肉末/蟹膏块和红椒圈。",
+    "language_quality": "存在明显重复（chopped tomatoes, sliced tomatoes 以及 chopped green onion 重复两次）。"
+  },
+  "explicit_conflicts": [],
+  "unverifiable_from_image": [
+    "sliced mushrooms（汤中未见明确的蘑菇片）"
+  ],
+  "visible_but_omitted": [
+    "旁边的香草与豆芽配菜盘",
+    "蟹膏/肉块",
+    "卷曲的绿色蔬菜丝"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "sliced mushrooms"
+  ]
+}

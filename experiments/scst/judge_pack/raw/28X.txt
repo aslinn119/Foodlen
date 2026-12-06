@@ -1,0 +1,24 @@
+{
+  "candidate_id": "28X",
+  "visual_consistency": 4,
+  "food_identification": 1,
+  "detail_accuracy": 2,
+  "language_quality": 2,
+  "reasons": {
+    "visual_consistency": "准确描述了薄圆形食物叠放成一摞的视觉结构，仅遗漏底部白色垫布。",
+    "food_identification": "主体类别完全错误，将脆杏仁饼干误认为玉米饼(corn tortillas)。",
+    "detail_accuracy": "叠放形态接近，但食物种类与烤制饼干质感不符，且末尾出现with a layer of <UNK>。",
+    "language_quality": "包含<UNK>且存在a stack of ... stacked together的重复。"
+  },
+  "explicit_conflicts": [
+    "食物是酥脆杏仁饼干，而非玉米饼(corn tortillas)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "金黄色酥脆烤制表面",
+    "底部的白色餐巾/盘子"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "玉米饼(corn tortillas)"
+  ]
+}

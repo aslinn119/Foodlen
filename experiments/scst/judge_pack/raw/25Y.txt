@@ -1,0 +1,25 @@
+{
+  "candidate_id": "25Y",
+  "visual_consistency": 2,
+  "food_identification": 2,
+  "detail_accuracy": 3,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "泡芙置于金属晾架而非篮子中，容器描述有误。",
+    "food_identification": "将烤制泡芙误判为波兰夹心甜甜圈（paczki），类别有偏差。",
+    "detail_accuracy": "表面糖粉描述准确，但遗漏了明显流出的白色奶油馅且酥皮质感不符。",
+    "language_quality": "英文流畅，无重复或语法错误。"
+  },
+  "explicit_conflicts": [
+    "a basket (image shows a metal wire cooling rack, not a basket)",
+    "paczki (image shows baked choux pastry profiteroles/cream puffs, not fried paczki doughnuts)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "white/pale-yellow cream filling oozing out",
+    "metal wire cooling rack"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "paczki"
+  ]
+}

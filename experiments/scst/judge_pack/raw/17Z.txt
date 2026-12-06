@@ -1,0 +1,25 @@
+{
+  "candidate_id": "17Z",
+  "visual_consistency": 4,
+  "food_identification": 4,
+  "detail_accuracy": 3,
+  "language_quality": 4,
+  "reasons": {
+    "visual_consistency": "碗装汤面主体与画面一致，遗漏周边餐具细节。",
+    "food_identification": "准确识别为汤面及白宽面。",
+    "detail_accuracy": "捕捉到黄汤、白宽面和肉末，但遗漏四个黄色丸子和豆芽，且误将豆芽等看作猪肉丝。",
+    "language_quality": "整体流畅，仅yellow noodles soup存在轻微复数搭配瑕疵。"
+  },
+  "explicit_conflicts": [
+    "shredded pork与图中豆芽不符"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "四个黄色炸虾丸/鱼丸",
+    "豆芽",
+    "碗旁的筷子与勺子"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "shredded pork"
+  ]
+}

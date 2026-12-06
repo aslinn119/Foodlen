@@ -1,0 +1,26 @@
+{
+  "candidate_id": "18Y",
+  "visual_consistency": 2,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "仅盘装符合画面，未能反映带签烤串的摆放特征。",
+    "food_identification": "主体错误，将烤肉串误判为韩式烤排骨(galbi)。",
+    "detail_accuracy": "未提及签子，且虚构了大量深棕色外皮。",
+    "language_quality": "句子通顺流畅，无重复。"
+  },
+  "explicit_conflicts": [
+    "主体为烤肉串而非韩式烤排骨(galbi)",
+    "图中肉块无大量深棕色外皮(dark brown skin)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "签子上的烤肉串",
+    "白色长方盘"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "galbi",
+    "dark brown skin"
+  ]
+}

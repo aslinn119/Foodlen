@@ -1,0 +1,26 @@
+{
+  "candidate_id": "26Y",
+  "visual_consistency": 2,
+  "food_identification": 2,
+  "detail_accuracy": 2,
+  "language_quality": 3,
+  "reasons": {
+    "visual_consistency": "碗与顶部香菜符合，但画面中不存在黄米饭和红椒块。",
+    "food_identification": "误判为配黄米饭的咖喱饭，实际是纯咖喱菜肴。",
+    "detail_accuracy": "香菜叶描述正确，但虚构了黄米饭和红椒块，同时遗漏胡萝卜、花椰菜和肉块。",
+    "language_quality": "存在重复与冗余（curry rice with yellow rice，以及重复描述香菜叶）。"
+  },
+  "explicit_conflicts": [
+    "图中碗里没有米饭或黄米饭(curry rice with yellow rice)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "胡萝卜块",
+    "花椰菜",
+    "肉块/鸡肉"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "黄米饭(yellow rice)",
+    "红椒块(red pepper pieces)"
+  ]
+}

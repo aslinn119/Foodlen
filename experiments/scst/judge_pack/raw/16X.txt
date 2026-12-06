@@ -1,0 +1,28 @@
+{
+  "candidate_id": "16X",
+  "visual_consistency": 4,
+  "food_identification": 4,
+  "detail_accuracy": 2,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "整体为盘装米饭类菜肴，与画面基本一致，但未提及蓝白花纹盘。",
+    "food_identification": "识别为炒饭，与脏米饭外观接近但具体菜品类别有轻微偏差。",
+    "detail_accuracy": "将碎肉/内脏小块误作切片肉，且胡萝卜丁和葱花与图中青椒丁等配料不符。",
+    "language_quality": "语句通顺自然，无明显语法错误或重复。"
+  },
+  "explicit_conflicts": [
+    "sliced meat与图中碎肉/内脏小块不符",
+    "diced carrots在图中无对应食材",
+    "chopped green onion与图中青椒丁不符"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "蓝白花纹盘子",
+    "青椒丁"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "sliced meat",
+    "diced carrots",
+    "chopped green onion"
+  ]
+}

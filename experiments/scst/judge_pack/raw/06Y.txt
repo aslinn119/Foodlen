@@ -1,0 +1,25 @@
+{
+  "candidate_id": "06Y",
+  "visual_consistency": 3,
+  "food_identification": 3,
+  "detail_accuracy": 2,
+  "language_quality": 2,
+  "reasons": {
+    "visual_consistency": "识别出面包主体，但遗漏木板及圆面包切开的整体摆放。",
+    "food_identification": "识别为面包大类，但未准确识别出奶酪圆面包。",
+    "detail_accuracy": "面包颜色并非全麦，顶部是白色粉状物而非奶油，且遗漏蔓越莓干。",
+    "language_quality": "存在明显重复与搭配生硬（a piece of bread with a whole wheat bread）。"
+  },
+  "explicit_conflicts": [
+    "whole wheat bread（图中面包呈浅色，非全麦面包）",
+    "cream on the top（顶部为白色干粉/糖粉，并非奶油）"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "蔓越莓干",
+    "木板"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "cream"
+  ]
+}

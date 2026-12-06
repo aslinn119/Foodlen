@@ -1,0 +1,27 @@
+{
+  "candidate_id": "09X",
+  "visual_consistency": 1,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "整体画面与物体完全不符，且虚构了不存在的叉子，遗漏白盘与豆类。",
+    "food_identification": "主体食物完全错误，将烤香肠配白豆识别为苹果卷（apple strudel）。",
+    "detail_accuracy": "除烤焦外观外，食物类别与餐具细节均与原图冲突。",
+    "language_quality": "语句通顺自然，无重复或语法错误。"
+  },
+  "explicit_conflicts": [
+    "apple strudel（图中为烤香肠与白豆，并非苹果卷）",
+    "a fork on the side（画面中没有叉子）"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "烤香肠",
+    "大量白豆/扁豆",
+    "白色盘子"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "apple strudel",
+    "fork"
+  ]
+}

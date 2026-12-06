@@ -1,0 +1,31 @@
+{
+  "candidate_id": "15X",
+  "visual_consistency": 2,
+  "food_identification": 2,
+  "detail_accuracy": 2,
+  "language_quality": 1,
+  "reasons": {
+    "visual_consistency": "Shows a bowl of noodles, but hallucinates a non-existent small bowl of rice noodles and omits the two cups of drinks and chopsticks.",
+    "food_identification": "Misidentifies curry mee as mi quang.",
+    "detail_accuracy": "Hallucinates shrimp, pork slices, and an extra small bowl of rice noodles while omitting curry broth, green beans, fish cake, and fried tofu puffs.",
+    "language_quality": "Severe repetition ('a small bowl of rice noodles') and ends abruptly mid-phrase."
+  },
+  "explicit_conflicts": [
+    "a small bowl of rice noodles (no extra small bowl of rice noodles is present)"
+  ],
+  "unverifiable_from_image": [
+    "rice noodles (exact noodle type cannot be confirmed beneath the toppings and broth)"
+  ],
+  "visible_but_omitted": [
+    "curry broth",
+    "green beans",
+    "sliced fish cake",
+    "fried tofu puffs",
+    "two cups of coffee/tea in the background",
+    "chopsticks"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "shrimp",
+    "pork slices"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "candidate_id": "30Y",
+  "visual_consistency": 1,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "图中是手掌上的单个糕点，与一堆薯条的视觉结构完全不符。",
+    "food_identification": "主体完全错误，将凤梨挞误认为炸芝士薯条(cheese fries)。",
+    "detail_accuracy": "除金黄色外，油炸、芝士、薯条均与画面不符，且遗漏挞皮、网格酥皮和凤梨馅。",
+    "language_quality": "英文句子本身语法正确且流畅。"
+  },
+  "explicit_conflicts": [
+    "图中是单个凤梨挞，而非一堆炸芝士薯条(a pile of golden fried cheese fries)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "花边挞皮",
+    "交叉网格酥皮条",
+    "凤梨馅料",
+    "手掌"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "芝士薯条(cheese fries)"
+  ]
+}

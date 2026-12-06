@@ -1,0 +1,28 @@
+{
+  "candidate_id": "24Y",
+  "visual_consistency": 4,
+  "food_identification": 4,
+  "detail_accuracy": 2,
+  "language_quality": 3,
+  "reasons": {
+    "visual_consistency": "正确识别为盘装菜肴，但未提及盘边搭配的番茄片和卷心菜丝。",
+    "food_identification": "识别为羊肉咖喱（mutton korma），与画面主菜一致。",
+    "detail_accuracy": "大块羊肉和黄色咖喱基本符合，但遗漏显眼的番茄片与卷心菜丝，并包含无法确认的配料与<UNK>。",
+    "language_quality": "末尾出现<UNK>未知词标记，其余结构通顺。"
+  },
+  "explicit_conflicts": [],
+  "unverifiable_from_image": [
+    "sliced garlic",
+    "yellow potatoes",
+    "yellow <UNK>"
+  ],
+  "visible_but_omitted": [
+    "red tomato slices",
+    "shredded cabbage",
+    "white plate"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "sliced garlic",
+    "yellow <UNK>"
+  ]
+}

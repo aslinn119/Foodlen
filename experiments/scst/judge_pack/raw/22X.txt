@@ -1,0 +1,33 @@
+{
+  "candidate_id": "22X",
+  "visual_consistency": 3,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "提到了盘装，但未体现透明玻璃方盘及深棕色蘑菇的主体外观。",
+    "food_identification": "将酿蘑菇错误识别为章鱼烧（takoyaki），主体类别完全错误。",
+    "detail_accuracy": "描述的金黄色、切碎菠菜、木鱼花和香菜叶均与画面中的深棕蘑菇、融化黄奶酪和香葱碎不符。",
+    "language_quality": "英文表达流畅自然，无重复或乱码。"
+  },
+  "explicit_conflicts": [
+    "takoyaki (image shows brown stuffed mushrooms)",
+    "golden (mushroom caps are dark brown rather than golden)",
+    "bonito flakes (none visible)",
+    "finely chopped cilantro leaves (green garnish appears to be chopped chives/scallions)"
+  ],
+  "unverifiable_from_image": [
+    "mixture of finely chopped spinach"
+  ],
+  "visible_but_omitted": [
+    "brown stuffed mushrooms",
+    "melted yellow-orange cheese topping",
+    "transparent patterned glass plate"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "takoyaki",
+    "finely chopped spinach",
+    "bonito flakes",
+    "cilantro leaves"
+  ]
+}

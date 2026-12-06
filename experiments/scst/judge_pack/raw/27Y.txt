@@ -1,0 +1,28 @@
+{
+  "candidate_id": "27Y",
+  "visual_consistency": 2,
+  "food_identification": 2,
+  "detail_accuracy": 2,
+  "language_quality": 1,
+  "reasons": {
+    "visual_consistency": "将黑色平底锅误认为黑碗，且图中并无盖饭造型。",
+    "food_identification": "误判为日式豚丼(butadon)，实际是中式姜丝炒牛肉。",
+    "detail_accuracy": "仅能对应到炒肉条形态，但误称为猪肉片，且遗漏姜丝、葱段、红辣椒和木铲。",
+    "language_quality": "严重卡顿重复（sliced pork, sliced pork and sliced pork），且出现a bowl ... in a black bowl的语病。"
+  },
+  "explicit_conflicts": [
+    "容器是黑色平底锅而非碗(black bowl)",
+    "菜品并非日式豚丼(butadon)，图中无米饭"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "姜丝",
+    "葱段",
+    "红辣椒碎",
+    "木铲/勺"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "豚丼/米饭(butadon)",
+    "猪肉片(sliced pork)"
+  ]
+}

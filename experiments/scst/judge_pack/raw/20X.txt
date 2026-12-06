@@ -1,0 +1,28 @@
+{
+  "candidate_id": "20X",
+  "visual_consistency": 1,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "画面为两盒透明塑料盒装丸子，与“一块甜点”完全不符。",
+    "food_identification": "主体完全错误，将章鱼烧误识别为焦黄苹果派(apple strudel)。",
+    "detail_accuracy": "虚构了焦黄派皮与白冰淇淋，完全遗漏章鱼烧、酱汁和木鱼花。",
+    "language_quality": "英文流畅，无语法或重复问题。"
+  },
+  "explicit_conflicts": [
+    "主体为章鱼烧而非苹果派(apple strudel)",
+    "顶部为沙拉酱与木鱼花而非白冰淇淋(white ice cream)",
+    "容器为两个透明塑料盒而非单块糕点"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "两个透明塑料盒",
+    "章鱼烧",
+    "照烧酱、沙拉酱与木鱼花"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "apple strudel",
+    "white ice cream"
+  ]
+}

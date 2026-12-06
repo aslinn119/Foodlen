@@ -1,0 +1,27 @@
+{
+  "candidate_id": "09Y",
+  "visual_consistency": 1,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 4,
+  "reasons": {
+    "visual_consistency": "整体画面与内容完全不符，遗漏白盘、香肠和白豆的摆放。",
+    "food_identification": "主体食物完全错误，将烤香肠配白豆识别为苹果卷。",
+    "detail_accuracy": "酥皮与顶部白色冰淇淋球均属于完全错误/虚构的细节。",
+    "language_quality": "语句基本流畅，仅轻微重复 brown。"
+  },
+  "explicit_conflicts": [
+    "apple strudel with a brown crust（图中为烤香肠与白豆，并非带酥皮的苹果卷）",
+    "a scoop of white ice cream on the top（图中没有冰淇淋）"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "烤香肠",
+    "大量白豆/扁豆",
+    "白色盘子"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "apple strudel",
+    "white ice cream"
+  ]
+}

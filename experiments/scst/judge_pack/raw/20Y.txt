@@ -1,0 +1,31 @@
+{
+  "candidate_id": "20Y",
+  "visual_consistency": 1,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "画面中既无蓝盘也无刀具，与两盒塑料盒装小吃完全冲突。",
+    "food_identification": "主体完全错误，将章鱼烧误识别为意式烤猪肉卷(porchetta)。",
+    "detail_accuracy": "烤焦猪皮、刀和蓝盘均为凭空捏造，真实配料全部遗漏。",
+    "language_quality": "语句通顺自然，无重复。"
+  },
+  "explicit_conflicts": [
+    "主体为章鱼烧而非烤猪肉卷(porchetta)",
+    "图中无刀(knife)",
+    "图中为透明塑料盒而非蓝色盘子(blue plate)",
+    "图中无烤焦猪皮(charred skin)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "两个透明塑料盒",
+    "章鱼烧",
+    "照烧酱、沙拉酱与木鱼花"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "porchetta",
+    "charred skin",
+    "knife",
+    "blue plate"
+  ]
+}

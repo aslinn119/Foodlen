@@ -1,0 +1,22 @@
+{
+  "candidate_id": "12X",
+  "visual_consistency": 2,
+  "food_identification": 5,
+  "detail_accuracy": 2,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "Bowl of avocado sauce is correct, but it hallucinates a spoon on the side and misses the prominent fresh herbs/scallions beside the bowl.",
+    "food_identification": "Accurately identifies the main dish as avocado sauce.",
+    "detail_accuracy": "Contains an explicit object conflict (spoon) and omits the clearly visible green onions/chives and coriander/parsley.",
+    "language_quality": "Fluent and concise with no repetition."
+  },
+  "explicit_conflicts": [
+    "a spoon on the side (no spoon is visible in the image)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "green onions / chives next to the bowl",
+    "coriander / parsley leaves next to the bowl"
+  ],
+  "suspected_ingredient_hallucinations": []
+}

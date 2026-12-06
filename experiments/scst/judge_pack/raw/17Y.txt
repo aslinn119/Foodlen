@@ -1,0 +1,22 @@
+{
+  "candidate_id": "17Y",
+  "visual_consistency": 4,
+  "food_identification": 4,
+  "detail_accuracy": 3,
+  "language_quality": 2,
+  "reasons": {
+    "visual_consistency": "碗装汤面主体符合画面，未描述周围餐具。",
+    "food_identification": "准确识别出白宽面条和汤面类别。",
+    "detail_accuracy": "准确提到白宽面和肉末，但遗漏了四个明显的黄色丸子和豆芽。",
+    "language_quality": "noodles soup搭配略别扭，且minced pork and pork存在明显重复与残缺感。"
+  },
+  "explicit_conflicts": [],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "四个黄色炸虾丸/鱼丸",
+    "豆芽",
+    "黄色汤底",
+    "碗旁的筷子与勺子"
+  ],
+  "suspected_ingredient_hallucinations": []
+}

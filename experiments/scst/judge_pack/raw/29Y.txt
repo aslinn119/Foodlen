@@ -1,0 +1,21 @@
+{
+  "candidate_id": "29Y",
+  "visual_consistency": 5,
+  "food_identification": 5,
+  "detail_accuracy": 3,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "盘装鸡块及旁边放着一杯黄色液体/酱料的构图完全符合画面。",
+    "food_identification": "主要食物炸鸡块识别准确。",
+    "detail_accuracy": "金黄色鸡块、酥脆外壳和玻璃杯描述准确，但杯中浓稠黄色蘸酱被误认为柠檬汁。",
+    "language_quality": "语句自然流畅，无重复或语法问题。"
+  },
+  "explicit_conflicts": [
+    "玻璃杯中是浓稠的黄色蘸酱，而非柠檬汁(lemon juice)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [],
+  "suspected_ingredient_hallucinations": [
+    "柠檬汁(lemon juice)"
+  ]
+}

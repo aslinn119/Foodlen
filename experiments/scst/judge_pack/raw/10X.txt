@@ -1,0 +1,27 @@
+{
+  "candidate_id": "10X",
+  "visual_consistency": 4,
+  "food_identification": 5,
+  "detail_accuracy": 2,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "圆盘盛装金枪鱼酱小牛肉的整体画面准确，仅遗漏前景大叉子。",
+    "food_identification": "准确识别出金枪鱼酱小牛肉（vitello tonnato）与小牛肉。",
+    "detail_accuracy": "多项细节与图冲突：肉片为厚切而非薄片、番茄为整颗圣女果而非切片、绿叶为整片芝麻菜而非切碎香菜，且遗漏奶油酱汁与刺山柑。",
+    "language_quality": "语言流畅自然，无重复。"
+  },
+  "explicit_conflicts": [
+    "thin slices of veal（图中小牛肉切片明显较厚）",
+    "sliced tomatoes（图中为整颗小番茄，并非番茄切片）",
+    "finely chopped cilantro leaves（图中为整片芝麻菜叶，并非切碎的香菜叶）"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "白色/米色奶油酱汁",
+    "刺山柑（capers）",
+    "前景中的银色叉子"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "cilantro leaves"
+  ]
+}

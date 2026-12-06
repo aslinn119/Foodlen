@@ -1,0 +1,28 @@
+{
+  "candidate_id": "21X",
+  "visual_consistency": 2,
+  "food_identification": 2,
+  "detail_accuracy": 2,
+  "language_quality": 3,
+  "reasons": {
+    "visual_consistency": "画面为多层叠放的高大三明治并插有金属签，描述为单片面包加料，整体构图不符。",
+    "food_identification": "将多层咸牛肉三明治误称为单片<UNK>面包。",
+    "detail_accuracy": "仅提及粉色牛肉，错将顶部描述为有白芝麻，且遗漏奶酪片、白色酱料、浅色肉片与金属签。",
+    "language_quality": "包含<UNK>未知词标记，其余语法基本通顺。"
+  },
+  "explicit_conflicts": [
+    "a piece of bread (image shows a tall multi-layered stacked sandwich)",
+    "white sesame seeds on top (no sesame seeds are visible on the bread)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "multi-layered stacked sandwich structure",
+    "cheese slices",
+    "creamy white coleslaw/sauce",
+    "pale sliced meat layer",
+    "vertical gold metal pick"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "white sesame seeds"
+  ]
+}

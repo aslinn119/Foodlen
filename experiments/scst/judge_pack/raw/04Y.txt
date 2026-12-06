@@ -1,0 +1,25 @@
+{
+  "candidate_id": "04Y",
+  "visual_consistency": 4,
+  "food_identification": 5,
+  "detail_accuracy": 3,
+  "language_quality": 3,
+  "reasons": {
+    "visual_consistency": "准确描述了透明玻璃碗（transparent glass bowl），仅遗漏顶部的勺子。",
+    "food_identification": "准确识别出es campur。",
+    "detail_accuracy": "提到shaved ice和pink，但将粉色归于tapioca且未确认图中是否有木薯粉圆，同时遗漏了牛油果、菠萝蜜、仙草冻、罗勒籽等明显配料。",
+    "language_quality": "前半句流畅，但末尾带有一个未解码的<UNK>。"
+  },
+  "explicit_conflicts": [],
+  "unverifiable_from_image": [
+    "是否含有pink tapioca（粉色木薯粉圆）"
+  ],
+  "visible_but_omitted": [
+    "黄色菠萝蜜条",
+    "绿色牛油果片",
+    "黑色仙草冻块",
+    "黑色罗勒籽/兰香子",
+    "顶部的白色勺子"
+  ],
+  "suspected_ingredient_hallucinations": []
+}

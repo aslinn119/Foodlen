@@ -1,0 +1,26 @@
+{
+  "candidate_id": "14Y",
+  "visual_consistency": 3,
+  "food_identification": 1,
+  "detail_accuracy": 2,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "Correctly notes a pot of brown stew with bone-in meat chunks, though the food identity and garnishes conflict.",
+    "food_identification": "Incorrectly identifies brown stew chicken as mutton handi / bone-in mutton.",
+    "detail_accuracy": "Wrong meat category (mutton instead of chicken) and misidentifies chopped green onions/chives as green beans.",
+    "language_quality": "Grammatically fluent with no repetition."
+  },
+  "explicit_conflicts": [
+    "mutton handi / bone-in mutton (the meat is chicken pieces, not mutton)",
+    "green beans (the green pieces are chopped green onions/chives, not green beans)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "chicken pieces",
+    "chopped onions and chives/green onions"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "mutton",
+    "green beans"
+  ]
+}

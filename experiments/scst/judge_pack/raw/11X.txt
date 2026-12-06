@@ -1,0 +1,21 @@
+{
+  "candidate_id": "11X",
+  "visual_consistency": 4,
+  "food_identification": 5,
+  "detail_accuracy": 4,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "Overall dish and plating match well, except the parsley is on the bottom-left edge rather than on top and the purple flower is omitted.",
+    "food_identification": "Accurately identifies the main food as brown pork knuckles.",
+    "detail_accuracy": "Brown color and parsley are accurate, though the sauce is a glaze rather than a drizzle, parsley placement is inaccurate, and the purple flower is omitted.",
+    "language_quality": "Fluent, natural English with no repetition."
+  },
+  "explicit_conflicts": [
+    "a sprig of parsley on top (parsley is on the bottom-left edge of the plate, not on top)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "small purple-and-white flower on the upper-right side of the plate"
+  ],
+  "suspected_ingredient_hallucinations": []
+}

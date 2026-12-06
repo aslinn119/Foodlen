@@ -1,0 +1,22 @@
+{
+  "candidate_id": "08X",
+  "visual_consistency": 4,
+  "food_identification": 5,
+  "detail_accuracy": 4,
+  "language_quality": 2,
+  "reasons": {
+    "visual_consistency": "主体棕色酿蘑菇的画面描述基本准确，仅遗漏背景中的其他酿蘑菇。",
+    "food_identification": "准确识别出棕色酿蘑菇（stuffed mushrooms）。",
+    "detail_accuracy": "肉馅和奶酪与画面相符，但肉馅是否为培根从图中无法确认，且遗漏绿色香草。",
+    "language_quality": "包含未登录词标记 <UNK>，且存在单复数语法错误（a ... mushrooms）。"
+  },
+  "explicit_conflicts": [],
+  "unverifiable_from_image": [
+    "bacon（可见肉类馅料，但无法确认是否为培根）"
+  ],
+  "visible_but_omitted": [
+    "馅料中的绿色香草/蔬菜碎",
+    "背景中的其他酿蘑菇"
+  ],
+  "suspected_ingredient_hallucinations": []
+}

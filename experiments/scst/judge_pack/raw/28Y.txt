@@ -1,0 +1,24 @@
+{
+  "candidate_id": "28Y",
+  "visual_consistency": 1,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 1,
+  "reasons": {
+    "visual_consistency": "完全未能体现叠放薄饼干的画面。",
+    "food_identification": "误判为玉米热狗(corn dogs)，主体完全错误。",
+    "detail_accuracy": "无任何准确细节，充斥无效占位符。",
+    "language_quality": "语句严重残缺，绝大部分为<UNK>标记。"
+  },
+  "explicit_conflicts": [
+    "食物是叠放的圆形饼干，而非玉米热狗(corn dogs)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "叠放的圆形金黄色薄饼干",
+    "白色餐巾/垫布"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "玉米热狗(corn dogs)"
+  ]
+}

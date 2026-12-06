@@ -1,0 +1,27 @@
+{
+  "candidate_id": "08Y",
+  "visual_consistency": 2,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 2,
+  "reasons": {
+    "visual_consistency": "画面主体与结构误判，遗漏酿蘑菇形态及背景同类食物。",
+    "food_identification": "主体食物识别完全错误，将酿蘑菇识别为菲力牛排（filet mignon）。",
+    "detail_accuracy": "表面为融化的白色奶酪而非酥脆表面，顶部也无葱花。",
+    "language_quality": "存在完全重复短语（with a crispy surface with a crispy surface）。"
+  },
+  "explicit_conflicts": [
+    "filet mignon（图中为酿蘑菇，并非牛排）",
+    "crispy surface（顶部覆盖着软质融化奶酪，并非酥脆表面）",
+    "chopped green onions on the top（顶部为白色融化奶酪，并非葱花）"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "顶部的融化奶酪",
+    "蘑菇伞盖内的肉馅"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "filet mignon",
+    "chopped green onions"
+  ]
+}

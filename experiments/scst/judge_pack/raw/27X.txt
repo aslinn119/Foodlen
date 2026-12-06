@@ -1,0 +1,30 @@
+{
+  "candidate_id": "27X",
+  "visual_consistency": 1,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 2,
+  "reasons": {
+    "visual_consistency": "容器为带木铲的平底炒锅而非碗，菜品外观也与炒粿条完全不符。",
+    "food_identification": "主体错误，将姜丝炒牛肉误认为炒粿条(char kway teow)。",
+    "detail_accuracy": "豆芽和鸡蛋均不存在，且遗漏了牛肉丝、姜丝、葱段、红辣椒碎和木铲。",
+    "language_quality": "包含未登录词标记<UNK>，句子不完整。"
+  },
+  "explicit_conflicts": [
+    "容器是平底锅和木勺，而非碗(bowl)",
+    "菜品为姜丝炒牛肉，而非炒粿条(char kway teow)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "牛肉丝",
+    "姜丝",
+    "葱段",
+    "红辣椒碎",
+    "木铲/勺"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "炒粿条(char kway teow)",
+    "豆芽(bean sprouts)",
+    "鸡蛋(eggs)"
+  ]
+}

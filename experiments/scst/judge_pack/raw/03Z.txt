@@ -1,0 +1,26 @@
+{
+  "candidate_id": "03Z",
+  "visual_consistency": 1,
+  "food_identification": 1,
+  "detail_accuracy": 2,
+  "language_quality": 2,
+  "reasons": {
+    "visual_consistency": "图中为两块肉放在不锈钢烤网上，描述为一块放在黑色长方形盘子上，数量和容器均冲突。",
+    "food_identification": "将牛排骨误判为ikan bakar（烤鱼），主体类别错误。",
+    "detail_accuracy": "提到了表面有绿叶，但数量仅说一片（实际两片）且肉类品种错误。",
+    "language_quality": "含<UNK>且句尾“with a green leaf on the surface... with a green leaf on it”明显重复。"
+  },
+  "explicit_conflicts": [
+    "数量为两块而非一块",
+    "绿叶为两片而非一片",
+    "承载体为不锈钢烤网而非黑色长方形盘子",
+    "主体为生红肉而非ikan bakar（烤鱼）"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "肉表面的斜切花刀纹理"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "ikan bakar"
+  ]
+}

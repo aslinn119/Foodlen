@@ -1,0 +1,29 @@
+{
+  "candidate_id": "01X",
+  "visual_consistency": 2,
+  "food_identification": 2,
+  "detail_accuracy": 2,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "图中是白色浅盘/碗盛装的汤菜，但候选描述为pot（锅），容器明显不符。",
+    "food_identification": "将红汤炖菜/卷心菜浓汤误判为mutton handi，菜品类别不准确。",
+    "detail_accuracy": "肉块存在但无法确认为羊肉，且描述了图中未见的红椒片和葱花，同时遗漏了明显的浅色块状配料（土豆/卷心菜）和红汤特征。",
+    "language_quality": "语句通顺自然，无重复或乱码。"
+  },
+  "explicit_conflicts": [
+    "容器为白色盘/浅碗，而非pot（锅）",
+    "菜品外观为红汤炖菜/汤类，而非mutton handi"
+  ],
+  "unverifiable_from_image": [
+    "肉块具体是否为mutton（羊肉）"
+  ],
+  "visible_but_omitted": [
+    "白色盘子",
+    "浓稠红汤",
+    "浅色块状蔬菜（如土豆/卷心菜）"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "sliced red pepper",
+    "chopped green onion"
+  ]
+}

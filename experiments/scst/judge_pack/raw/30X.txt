@@ -1,0 +1,27 @@
+{
+  "candidate_id": "30X",
+  "visual_consistency": 2,
+  "food_identification": 1,
+  "detail_accuracy": 2,
+  "language_quality": 2,
+  "reasons": {
+    "visual_consistency": "图中是手掌托着的单个糕点，而非一堆(a pile of)，且旁边没有白花。",
+    "food_identification": "主体食物名称缺失为<UNK>，未能识别出凤梨挞。",
+    "detail_accuracy": "金棕色烘烤色泽符合，但虚构了白色花朵，且遗漏网格酥皮条、花边挞皮、凤梨馅和手掌。",
+    "language_quality": "包含<UNK>标记，语义不完整。"
+  },
+  "explicit_conflicts": [
+    "图中是单个放在手掌上的糕点，而非一堆(a pile of)",
+    "旁边没有白色花朵(white flowers)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "凤梨馅料",
+    "表面交叉的网格酥皮条",
+    "花边挞皮",
+    "托着挞的手掌"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "白色花朵(white flowers)"
+  ]
+}

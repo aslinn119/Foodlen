@@ -1,0 +1,23 @@
+{
+  "candidate_id": "04X",
+  "visual_consistency": 4,
+  "food_identification": 5,
+  "detail_accuracy": 3,
+  "language_quality": 1,
+  "reasons": {
+    "visual_consistency": "准确描述了玻璃碗盛装的整体画面，仅遗漏顶部的白色勺子。",
+    "food_identification": "准确识别出es campur（印尼杂果刨冰）。",
+    "detail_accuracy": "准确提到shaved ice和grass（仙草冻），但因大量<UNK>缺失了牛油果、菠萝蜜、罗勒籽及粉色刨冰等明显可见配料。",
+    "language_quality": "末尾连续出现12个<UNK>，语句严重崩溃无法完整阅读。"
+  },
+  "explicit_conflicts": [],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "粉色刨冰",
+    "黄色菠萝蜜条",
+    "绿色牛油果片",
+    "黑色罗勒籽/兰香子",
+    "顶部的白色勺子"
+  ],
+  "suspected_ingredient_hallucinations": []
+}

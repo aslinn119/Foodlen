@@ -1,0 +1,30 @@
+{
+  "candidate_id": "05Y",
+  "visual_consistency": 2,
+  "food_identification": 2,
+  "detail_accuracy": 3,
+  "language_quality": 4,
+  "reasons": {
+    "visual_consistency": "图中为两碗面且木勺分别放在两碗内部，但描述为单数一碗且勺子在旁边（on the side），数量与位置均不符。",
+    "food_identification": "将中式担担面误判为越南bun rieu。",
+    "detail_accuracy": "肉末、细白面和红辣油底部分吻合，但将香菜叶误写为葱花（chopped green onion），且遗漏了香菜。",
+    "language_quality": "语句通顺，仅“a bowl of... in a white bowl”略有重复。"
+  },
+  "explicit_conflicts": [
+    "画面中有两碗面而非一碗（a bowl）",
+    "勺子在两只碗内部而非“on the side”",
+    "菜品为中式辣汤面而非越南bun rieu",
+    "绿色配菜为香菜叶而非葱花（chopped green onion）"
+  ],
+  "unverifiable_from_image": [
+    "肉末具体是否为猪肉（minced pork）",
+    "面条具体是否为米粉（rice noodles）"
+  ],
+  "visible_but_omitted": [
+    "大量新鲜香菜叶",
+    "白碗上的蓝色图案与汉字"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "chopped green onion"
+  ]
+}

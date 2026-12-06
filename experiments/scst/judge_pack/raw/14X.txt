@@ -1,0 +1,28 @@
+{
+  "candidate_id": "14X",
+  "visual_consistency": 3,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "Correctly identifies a pot of brown stew, but the contents do not match the visual appearance of chicken chunks and chives.",
+    "food_identification": "Incorrectly identifies brown stew chicken as brown stew peas with sliced beef.",
+    "detail_accuracy": "Multiple ingredient errors: no peas, meat is bone-in chicken rather than sliced beef, and green pieces are chopped chives/green onions rather than green beans.",
+    "language_quality": "Grammatically fluent with no repetition."
+  },
+  "explicit_conflicts": [
+    "brown stew peas (no peas visible; the dish is brown stew chicken)",
+    "sliced beef (the meat consists of bone-in chicken chunks, not sliced beef)",
+    "green beans (the green pieces are chopped green onions/chives, not green beans)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "bone-in chicken pieces",
+    "chopped onions and chives/green onions"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "peas",
+    "sliced beef",
+    "green beans"
+  ]
+}

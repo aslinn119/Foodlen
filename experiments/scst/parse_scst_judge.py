@@ -78,8 +78,14 @@ def main(raw_dir: Path, out_jsonl: Path):
         n = len(arm_scores[arm][DIMS[0]])
         assert n == 30, f'{arm} 应为 30 图，实际 {n}'
         summary[arm] = {d: round(sum(arm_scores[arm][d]) / n, 4) for d in DIMS}
-    (RESULTS_DIR / 'scst_judge_summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding='utf-8')
-    print(f'已落盘 {len(out_rows)} 条记录至 {out_jsonl}，三臂均分:', json.dumps(summary, ensure_ascii=False))
+    summary_payload = {
+        'judge_model': 'Gemini 4 Hydrogen (Medium) 视觉子 Agent',
+        'n_per_arm': 30,
+        'note': '独立三臂盲评（53条去重还原至每臂30图），与原 DeepSeek V4.1 Flash 1017 四模型盲评不同裁判，口径分开对比',
+        'arms': summary,
+    }
+    (RESULTS_DIR / 'scst_judge_summary.json').write_text(json.dumps(summary_payload, ensure_ascii=False, indent=2), encoding='utf-8')
+    print(f'已落盘 {len(out_rows)} 条记录至 {out_jsonl}，三臂均分:', json.dumps(summary_payload, ensure_ascii=False))
 
 
 if __name__ == '__main__':

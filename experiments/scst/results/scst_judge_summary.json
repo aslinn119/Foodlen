@@ -1,0 +1,25 @@
+{
+  "judge_model": "Gemini 4 Hydrogen (Medium) 视觉子 Agent",
+  "n_per_arm": 30,
+  "note": "独立三臂盲评（53条去重还原至每臂30图），与原 DeepSeek V4.1 Flash 1017 四模型盲评不同裁判，口径分开对比",
+  "arms": {
+    "ce_original": {
+      "visual_consistency": 2.7,
+      "food_identification": 2.7667,
+      "detail_accuracy": 2.1667,
+      "language_quality": 3.7333
+    },
+    "ce_continued": {
+      "visual_consistency": 2.7667,
+      "food_identification": 2.8667,
+      "detail_accuracy": 2.2,
+      "language_quality": 3.9333
+    },
+    "scst": {
+      "visual_consistency": 2.6667,
+      "food_identification": 2.7333,
+      "detail_accuracy": 2.1333,
+      "language_quality": 3.7333
+    }
+  }
+}

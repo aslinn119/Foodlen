@@ -1,0 +1,23 @@
+{
+  "candidate_id": "03Y",
+  "visual_consistency": 2,
+  "food_identification": 2,
+  "detail_accuracy": 2,
+  "language_quality": 2,
+  "reasons": {
+    "visual_consistency": "图中为两块肉放在烤网上，描述仅写一块且完全遗漏烤网背景。",
+    "food_identification": "判断出是生肉但误称为meatloaves（肉饼/肉糕），与整块带花刀排骨肉不符。",
+    "detail_accuracy": "准确提到raw和green leaves，但meatloaves与整块切片纹理冲突，且遗漏烤网和花刀腌制外观。",
+    "language_quality": "包含3处<UNK>占位符，严重影响可读性。"
+  },
+  "explicit_conflicts": [
+    "数量为两块而非一块（a large piece）",
+    "形态为带花刀的整块排骨肉而非meatloaves（肉饼）"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "不锈钢烤网",
+    "肉表面的斜切花刀纹理"
+  ],
+  "suspected_ingredient_hallucinations": []
+}

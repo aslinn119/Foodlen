@@ -1,0 +1,34 @@
+{
+  "candidate_id": "15Y",
+  "visual_consistency": 2,
+  "food_identification": 2,
+  "detail_accuracy": 1,
+  "language_quality": 1,
+  "reasons": {
+    "visual_consistency": "Main bowl of noodles is present, but it hallucinates a small bowl of soy sauce and a plate of sesame rice noodles while omitting the two drinks and chopsticks.",
+    "food_identification": "Misidentifies curry mee as mi quang.",
+    "detail_accuracy": "Hallucinates shrimp, pork slices, soy sauce, and sesame rice noodles while omitting curry broth, green beans, fish cake, and fried tofu puffs.",
+    "language_quality": "Repetitive structure and truncated mid-phrase at the end."
+  },
+  "explicit_conflicts": [
+    "a small bowl of soy sauce (no bowl of soy sauce is in the image)",
+    "a plate of sesame rice noodles (no plate of sesame rice noodles is in the image)"
+  ],
+  "unverifiable_from_image": [
+    "rice noodles (exact noodle type cannot be confirmed beneath the toppings and broth)"
+  ],
+  "visible_but_omitted": [
+    "curry broth",
+    "green beans",
+    "sliced fish cake",
+    "fried tofu puffs",
+    "two cups of coffee/tea in the background",
+    "chopsticks"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "shrimp",
+    "pork slices",
+    "soy sauce",
+    "sesame rice noodles"
+  ]
+}

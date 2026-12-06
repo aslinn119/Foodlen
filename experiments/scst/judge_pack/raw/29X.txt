@@ -1,0 +1,24 @@
+{
+  "candidate_id": "29X",
+  "visual_consistency": 3,
+  "food_identification": 4,
+  "detail_accuracy": 3,
+  "language_quality": 4,
+  "reasons": {
+    "visual_consistency": "炸鸡块堆叠与旁边黄色酱料大体符合，但酱料盛在玻璃杯中而非小碗，且多出不存在的第二个碗。",
+    "food_identification": "主要食物炸鸡块识别准确，但额外误加了咖喱面。",
+    "detail_accuracy": "金黄色鸡块和黄色酱汁准确，但容器误为小碗、虚构咖喱面，且遗漏鸡块表面的酥脆面包屑细节。",
+    "language_quality": "表达较为流畅，仅略有a small bowl of yellow...的重复。"
+  },
+  "explicit_conflicts": [
+    "黄色酱汁盛在透明玻璃杯中，而非小碗(small bowl)",
+    "图中没有第二个碗或咖喱面(yellow curry mee)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "炸鸡块表面的酥脆面包屑外壳"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "咖喱面(yellow curry mee)"
+  ]
+}

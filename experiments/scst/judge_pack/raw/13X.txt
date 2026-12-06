@@ -1,0 +1,19 @@
+{
+  "candidate_id": "13X",
+  "visual_consistency": 4,
+  "food_identification": 5,
+  "detail_accuracy": 4,
+  "language_quality": 4,
+  "reasons": {
+    "visual_consistency": "Accurately describes the plate of avocado fries, though the plate color is misstated as white.",
+    "food_identification": "Accurately identifies the food as avocado fries.",
+    "detail_accuracy": "Golden crispy coating matches well, but the plate is light grey-green ceramic with a dark leaf pattern rather than white.",
+    "language_quality": "Generally fluent, with minor redundancy from repeating 'a plate'."
+  },
+  "explicit_conflicts": [
+    "white plate (the plate is light grey-green ceramic with a dark leaf pattern around the rim)"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [],
+  "suspected_ingredient_hallucinations": []
+}

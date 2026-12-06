@@ -1,0 +1,25 @@
+{
+  "candidate_id": "06X",
+  "visual_consistency": 2,
+  "food_identification": 1,
+  "detail_accuracy": 1,
+  "language_quality": 5,
+  "reasons": {
+    "visual_consistency": "提到了木板背景，但将单个切开的圆面包误判为两个三角形三明治。",
+    "food_identification": "主体食物识别完全错误，将奶酪蔓越莓圆面包识别为三明治。",
+    "detail_accuracy": "形状和配料描述错误，出现不存在的番茄片，且遗漏糖粉和蔓越莓干。",
+    "language_quality": "语句通顺自然，无重复或语法问题。"
+  },
+  "explicit_conflicts": [
+    "two triangular sandwiches（图中为切开的圆形面包，而非两个三角形三明治）",
+    "tomato slices（图中没有番茄片）"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "表面白色糖粉/面粉",
+    "蔓越莓干"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "tomato slices"
+  ]
+}

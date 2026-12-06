@@ -1,0 +1,25 @@
+{
+  "candidate_id": "17X",
+  "visual_consistency": 4,
+  "food_identification": 4,
+  "detail_accuracy": 2,
+  "language_quality": 4,
+  "reasons": {
+    "visual_consistency": "准确描述了碗装汤面主体，但遗漏了碗旁的餐具和条纹布。",
+    "food_identification": "识别为汤面及白面条，主要食物类别基本准确。",
+    "detail_accuracy": "遗漏了顶部明显的四个炸虾丸/鱼丸及豆芽，并错把豆芽或面条配料描述为卷心菜丝。",
+    "language_quality": "整体可读，但yellow noodles soup语法略显生硬。"
+  },
+  "explicit_conflicts": [
+    "shredded cabbage on the surface与图中豆芽等配料不符"
+  ],
+  "unverifiable_from_image": [],
+  "visible_but_omitted": [
+    "四个黄色炸虾丸/鱼丸",
+    "豆芽",
+    "碗旁的筷子、勺子与粉白条纹布"
+  ],
+  "suspected_ingredient_hallucinations": [
+    "shredded cabbage"
+  ]
+}
