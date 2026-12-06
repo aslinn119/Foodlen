@@ -567,6 +567,7 @@ button { cursor: pointer; }
   transition: border-color 0.15s, transform 0.15s;
 }
 .case-card:hover { border-color: var(--green); transform: translateY(-2px); }
+.case-card-text { padding: 14px; gap: 6px; justify-content: space-between; }
 .case-thumb {
   height: 130px;
   border-radius: 10px;

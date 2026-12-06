@@ -126,7 +126,7 @@
     state.offlineLiveInterval = null;
     state.intervalReqToken += 1;
     $('btn-rerun').hidden = true;
-    $('cap-footnote').hidden = true;
+    $('cap-footnote').hidden = false;
     $('stage-overlay-pill').hidden = true;
     $('img-stage').classList.remove('contain');
     $('main-img').src = `/api/offline/asset?id=${encodeURIComponent(c.asset_id)}`;
@@ -161,11 +161,11 @@
     $('source-line').textContent = `注意力样例 ${a.sample_name} · ${a.coordinates}`;
     $('dish-title').textContent = a.category_zh ? `${a.category_zh} · ${a.category}` : a.category;
     $('cap-model-pill').textContent = '生成描述 · V2 注意力样例';
-    $('cap-footnote').hidden = true;
+    $('cap-footnote').hidden = false;
     $('cap-switcher').replaceChildren();
     $('caption-text').textContent = a.caption;
-    $('caption-zh').textContent = a.caption_zh ? `参考译文：${a.caption_zh}` : '';
-    $('caption-zh').hidden = !a.caption_zh;
+    $('caption-zh').textContent = '';
+    $('caption-zh').hidden = true;
     $('ing-chips').innerHTML = '<span class="fast-mode-note">独立注意力样例 · 无同图 Task2 营养数据</span>';
     $('btn-live-interval').hidden = true;
     $('conformal-badge').textContent = 'Split Conformal · 无同图数据';
@@ -219,19 +219,16 @@
     if (state.currentCapIdx === -1 && c.scst) {
       $('cap-model-pill').textContent = '生成描述 · SCST (RL)';
       $('caption-text').textContent = c.scst.scst;
-      $('caption-zh').textContent = c.scst.scst_zh ? `参考译文：${c.scst.scst_zh}` : '';
-      $('caption-zh').hidden = !c.scst.scst_zh;
     } else if (c.captions && c.captions.length) {
       const cap = c.captions[state.currentCapIdx] || c.captions[0];
       $('cap-model-pill').textContent = `生成描述 · ${cap.model.split(' ')[0]}`;
       $('caption-text').textContent = cap.text;
-      $('caption-zh').textContent = cap.text_zh ? `参考译文：${cap.text_zh}` : '';
-      $('caption-zh').hidden = !cap.text_zh;
     } else {
       $('cap-model-pill').textContent = '生成描述 · 暂无';
       $('caption-text').textContent = '当前样例暂无离线描述记录';
-      $('caption-zh').hidden = true;
     }
+    $('caption-zh').textContent = '';
+    $('caption-zh').hidden = true;
 
     const chips = $('ing-chips');
     chips.replaceChildren();
@@ -398,7 +395,7 @@
       const top = document.createElement('div');
       top.style.display = 'flex';
       top.style.justifyContent = 'space-between';
-      top.innerHTML = `<strong>${rr.category}（验证集重排序）</strong>`;
+      top.innerHTML = `<strong>独立验证集重排序样例 · ${rr.category}</strong>`;
       const nav = document.createElement('div');
       nav.className = 'cap-switcher';
       [0, 1, 2].forEach((i) => {
@@ -683,7 +680,7 @@
     box.replaceChildren();
     const f = state.activeFilter;
     if (f === 'all' || f === 'judge') {
-      state.cases.judge_cases.slice(0, 12).forEach((c) => {
+      state.cases.judge_cases.forEach((c) => {
         const card = document.createElement('div');
         card.className = 'case-card';
         card.innerHTML = `<div class="case-thumb"><img loading="lazy" src="/api/offline/asset?id=${encodeURIComponent(c.asset_id)}" alt="${c.category}"></div>
@@ -706,12 +703,11 @@
         box.appendChild(card);
       });
     }
-    if (f === 'all' || f === 'rerank') {
-      state.cases.rerank_cases.slice(0, 6).forEach((r, idx) => {
+    if (f === 'rerank') {
+      state.cases.rerank_cases.forEach((r, idx) => {
         const card = document.createElement('div');
-        card.className = 'case-card';
-        card.innerHTML = `<div class="case-thumb">验证集重排序案例 · 无原图预览</div>
-          <div class="case-tags"><span class="case-tag">重排序对比</span>${r.local_evidence ? '<span class="case-tag">局部证据</span>' : ''}</div>
+        card.className = 'case-card case-card-text';
+        card.innerHTML = `<div class="case-tags"><span class="case-tag">重排序对比</span>${r.local_evidence ? '<span class="case-tag">局部证据</span>' : ''}</div>
           <div class="case-title">${r.category}</div>
           <div class="case-desc">CLIP 重排：${r.beam_clip}</div>`;
         card.onclick = () => {
