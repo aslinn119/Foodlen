@@ -416,6 +416,22 @@ button { cursor: pointer; }
   font-size: 23px;
   font-weight: 800;
 }
+.trace-box strong {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 6px;
+  overflow-wrap: anywhere;
+}
+.muted-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #F1F0EA;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+}
 .trust-bottom {
   display: grid;
   grid-template-columns: 165px 1fr;

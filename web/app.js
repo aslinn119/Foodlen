@@ -294,17 +294,25 @@
     $('btn-mode-rerank').classList.toggle('active', state.trustMode === 'rerank');
 
     if (state.mode === 'live') {
-      $('trust-mode-badge').textContent = '实时推理';
-      $('j-vis').textContent = '—';
-      $('j-id').textContent = '—';
-      $('j-det').textContent = '—';
-      $('j-lang').textContent = '—';
-      $('trust-note').textContent = '实时推理模式：离线评测项不针对无真值新图生成。';
-      $('trust-preview').innerHTML = '<div class="card-sub" style="padding:14px 4px">实时推理模式：离线评测项（Judge 评分、注意力热图、重排序对比）不针对无真值新图生成，可切换至「评测案例」查看完整评测。</div>';
+      $('trust-title').textContent = '实时推理溯源与可信边界';
+      $('trust-mode-badge').textContent = 'live_inference';
+      $('offline-trust-body').hidden = true;
+      $('live-trust-body').hidden = false;
+      const cap = state.liveData.caption;
+      const iv = state.liveData.interval;
+      const nut = state.liveData.nutrition;
+      const anyRes = cap || iv || nut;
+      $('tr-cap').textContent = cap ? `${cap.model_id} · ${cap.elapsed_seconds}s` : '未运行';
+      $('tr-iv').textContent = iv ? `${iv.model_id} · ${iv.elapsed_seconds}s` : '未运行';
+      $('tr-dev').textContent = anyRes ? (anyRes.device || '—') : '—';
+      $('tr-sha').textContent = anyRes && anyRes.image_sha256 ? anyRes.image_sha256.slice(0, 12) : '—';
       return;
     }
 
+    $('trust-title').textContent = '可信评测与注意力解释';
     $('trust-mode-badge').textContent = '离线案例';
+    $('offline-trust-body').hidden = false;
+    $('live-trust-body').hidden = true;
     const c = state.currentCase;
     if (state.currentCapIdx === -1) {
       $('j-vis').textContent = '—'; $('j-id').textContent = '—'; $('j-det').textContent = '—'; $('j-lang').textContent = '—';
@@ -480,15 +488,16 @@
         $('dish-title').textContent = '实时模型未配置（请检查 web/config.local.json）';
         $('cap-model-pill').textContent = '描述模型未配置';
         $('caption-text').textContent = '未配置可用描述权重，请检查 web/config.local.json。';
-        $('ing-chips').innerHTML = '<span class="card-sub">营养模型未配置</span>';
+        $('ing-chips').innerHTML = '<span class="muted-pill">食材拆分：需在 config.local.json 配置 Task2 B 权重</span>';
         $('conformal-badge').textContent = 'Split Conformal · 未配置';
         $('nut-sub').textContent = '实时营养与区间模型均未配置，请检查 web/config.local.json';
         state.lastExportObj = { source: 'live_inference', filename: f.name, error: '未配置任何实时模型权重' };
         setBanner('当前目录尚未配置实时模型权重（web/config.local.json）', true, false);
+        renderTrustPanel();
         return;
       }
 
-      $('dish-title').textContent = f.name.replace(/\.[^.]+$/, '');
+      $('dish-title').textContent = '实时食物图像分析';
 
       if (capModel) {
         setBanner(`1/3 正在串行推理英文描述 (${capModel})…`, false, true);
@@ -520,8 +529,8 @@
         renderBar('fat', '脂肪', n.fat_g, null, null, 100);
         renderBar('carb', '碳水', n.carbohydrate_g, null, null, 120);
       } else {
-        $('ing-chips').innerHTML = '<span class="card-sub">营养模型未配置</span>';
-        $('nut-sub').textContent = '营养模型未配置（请检查 web/config.local.json）';
+        $('ing-chips').innerHTML = '<span class="muted-pill">食材拆分：需在 config.local.json 配置 Task2 B 权重</span>';
+        $('nut-sub').textContent = 'Task2 B 未配置；当前仅展示区间模型五项输出';
       }
 
       if (ivModel) {
@@ -548,6 +557,7 @@
         $('kpi-pro-range').textContent = '区间模型未配置';
       }
       state.lastExportObj = { source: 'live_inference', ...state.liveData };
+      renderTrustPanel();
       setBanner('实时串行推理完成（source=live_inference）');
       setTimeout(() => { if (!state.busy) setBanner(''); }, 3500);
     } catch (e) {
@@ -701,6 +711,7 @@
   $('json-modal').onclick = (e) => { if (e.target === $('json-modal')) $('json-modal').hidden = true; };
   $('btn-close-img-modal').onclick = () => { $('img-modal').hidden = true; };
   $('img-modal').onclick = (e) => { if (e.target === $('img-modal')) $('img-modal').hidden = true; };
+  $('btn-goto-cases').onclick = () => switchView('cases');
   $('btn-download-json').onclick = () => {
     if (!state.lastExportObj) return;
     const blob = new Blob([JSON.stringify(state.lastExportObj, null, 2)], { type: 'application/json' });

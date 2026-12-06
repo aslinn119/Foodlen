@@ -137,27 +137,42 @@
         </div>
       </article>
 
-      <!-- 右栏下卡：可信评测与注意力解释 -->
+      <!-- 右栏下卡：可信评测与注意力解释 / 实时推理溯源 -->
       <article class="card trust-card">
         <div class="card-head">
-          <h2>可信评测与注意力解释</h2>
+          <h2 id="trust-title">可信评测与注意力解释</h2>
           <span class="soft-pill" id="trust-mode-badge">离线案例</span>
         </div>
 
-        <div class="judge-grid" id="judge-grid">
-          <div class="judge-box"><span>视觉一致性</span><strong id="j-vis">—</strong></div>
-          <div class="judge-box"><span>食物识别</span><strong id="j-id">—</strong></div>
-          <div class="judge-box"><span>细节准确</span><strong id="j-det">—</strong></div>
-          <div class="judge-box"><span>语言流畅</span><strong id="j-lang">—</strong></div>
+        <div id="offline-trust-body" style="display:flex;flex-direction:column;gap:12px;flex:1">
+          <div class="judge-grid" id="judge-grid">
+            <div class="judge-box"><span>视觉一致性</span><strong id="j-vis">—</strong></div>
+            <div class="judge-box"><span>食物识别</span><strong id="j-id">—</strong></div>
+            <div class="judge-box"><span>细节准确</span><strong id="j-det">—</strong></div>
+            <div class="judge-box"><span>语言流畅</span><strong id="j-lang">—</strong></div>
+          </div>
+
+          <div class="trust-bottom" id="trust-bottom">
+            <div class="trust-toggles">
+              <button type="button" class="toggle-btn active" id="btn-mode-attn">注意力热图</button>
+              <button type="button" class="toggle-btn" id="btn-mode-rerank">重排序对比</button>
+              <p class="trust-note" id="trust-note"></p>
+            </div>
+            <div class="trust-preview" id="trust-preview"></div>
+          </div>
         </div>
 
-        <div class="trust-bottom" id="trust-bottom">
-          <div class="trust-toggles">
-            <button type="button" class="toggle-btn active" id="btn-mode-attn">注意力热图</button>
-            <button type="button" class="toggle-btn" id="btn-mode-rerank">重排序对比</button>
-            <p class="trust-note" id="trust-note"></p>
+        <div id="live-trust-body" style="display:flex;flex-direction:column;gap:12px;flex:1" hidden>
+          <div class="judge-grid" id="live-trace-grid">
+            <div class="judge-box trace-box"><span>描述模型与耗时</span><strong id="tr-cap">—</strong></div>
+            <div class="judge-box trace-box"><span>区间模型与耗时</span><strong id="tr-iv">—</strong></div>
+            <div class="judge-box trace-box"><span>运行设备</span><strong id="tr-dev">—</strong></div>
+            <div class="judge-box trace-box"><span>输入 SHA256</span><strong id="tr-sha">—</strong></div>
           </div>
-          <div class="trust-preview" id="trust-preview"></div>
+          <div class="trust-preview" style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:auto;padding:12px 14px">
+            <p class="card-sub" style="margin:0">实时推理模式（<code>source=live_inference</code>）：离线评测项（Judge 评分、注意力热图、重排序对比）不针对无真值新图生成。</p>
+            <button type="button" class="btn-outline btn-sm" id="btn-goto-cases" style="flex-shrink:0">前往评测案例查看 Judge / 热图 / 重排序</button>
+          </div>
         </div>
       </article>
     </div>
