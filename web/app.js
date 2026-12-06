@@ -129,7 +129,7 @@
     $('main-img').src = `/api/offline/asset?id=${encodeURIComponent(c.asset_id)}`;
     $('main-img').alt = c.category;
     $('source-line').textContent = `样例 #${c.sample_id} · 离线案例 (${c.file_name})`;
-    $('dish-title').textContent = c.category;
+    $('dish-title').textContent = c.category_zh ? `${c.category_zh} · ${c.category}` : c.category;
 
     const caps = c.captions || [];
     state.currentCapIdx = bestCleanCapIndex(caps);
@@ -156,10 +156,12 @@
     $('stage-overlay-pill').hidden = false;
     $('stage-overlay-pill').textContent = `V2 词级注意力热图 · ${a.sample_name}（点击右侧可切回原图案例）`;
     $('source-line').textContent = `注意力样例 ${a.sample_name} · ${a.coordinates}`;
-    $('dish-title').textContent = a.category;
+    $('dish-title').textContent = a.category_zh ? `${a.category_zh} · ${a.category}` : a.category;
     $('cap-model-pill').textContent = '生成描述 · V2 注意力样例';
     $('cap-switcher').replaceChildren();
     $('caption-text').textContent = a.caption;
+    $('caption-zh').textContent = a.caption_zh ? `参考译文：${a.caption_zh}` : '';
+    $('caption-zh').hidden = !a.caption_zh;
     $('ing-chips').replaceChildren();
     state.lastExportObj = { source: 'offline_attention_example', ...a };
     renderTrustPanel();
@@ -205,10 +207,14 @@
     if (state.currentCapIdx === -1 && c.scst) {
       $('cap-model-pill').textContent = '生成描述 · SCST (RL)';
       $('caption-text').textContent = c.scst.scst;
+      $('caption-zh').textContent = c.scst.scst_zh ? `参考译文：${c.scst.scst_zh}` : '';
+      $('caption-zh').hidden = !c.scst.scst_zh;
     } else {
       const cap = c.captions[state.currentCapIdx] || c.captions[0];
       $('cap-model-pill').textContent = `生成描述 · ${cap.model.split(' ')[0]}`;
       $('caption-text').textContent = cap.text;
+      $('caption-zh').textContent = cap.text_zh ? `参考译文：${cap.text_zh}` : '';
+      $('caption-zh').hidden = !cap.text_zh;
     }
 
     const chips = $('ing-chips');
@@ -454,6 +460,8 @@
     $('dish-title').textContent = '正在分析食物图像…';
     $('cap-model-pill').textContent = '等待模型推理';
     $('caption-text').textContent = '正在准备实时推理…';
+    $('caption-zh').hidden = true;
+    $('caption-zh').textContent = '';
     $('cap-switcher').replaceChildren();
     $('ing-chips').innerHTML = '<span class="card-sub">等待实时营养模型输出…</span>';
     $('btn-live-interval').hidden = true;
@@ -485,14 +493,14 @@
 
     try {
       if (!capModel && !nutModel && !ivModel) {
-        $('dish-title').textContent = '实时模型未配置（请检查 web/config.local.json）';
-        $('cap-model-pill').textContent = '描述模型未配置';
-        $('caption-text').textContent = '未配置可用描述权重，请检查 web/config.local.json。';
-        $('ing-chips').innerHTML = '<span class="muted-pill">食材拆分：需在 config.local.json 配置 Task2 B 权重</span>';
-        $('conformal-badge').textContent = 'Split Conformal · 未配置';
-        $('nut-sub').textContent = '实时营养与区间模型均未配置，请检查 web/config.local.json';
-        state.lastExportObj = { source: 'live_inference', filename: f.name, error: '未配置任何实时模型权重' };
-        setBanner('当前目录尚未配置实时模型权重（web/config.local.json）', true, false);
+        $('dish-title').textContent = '实时推理暂未就绪';
+        $('cap-model-pill').textContent = '实时推理未加载';
+        $('caption-text').textContent = '当前演示环境未加载实时模型权重，可切换至「评测案例」查看完整离线评测结果。';
+        $('ing-chips').innerHTML = '<span class="muted-pill">当前为离线演示环境，完整食材拆分见「评测案例」</span>';
+        $('conformal-badge').textContent = 'Split Conformal · 待加载';
+        $('nut-sub').textContent = '实时营养与区间模型暂未就绪，可在「评测案例」查看定量实验';
+        state.lastExportObj = { source: 'live_inference', filename: f.name, error: '实时模型权重未就绪' };
+        setBanner('当前演示环境尚未加载实时模型权重，可先浏览「评测案例」', true, false);
         renderTrustPanel();
         return;
       }
@@ -506,8 +514,8 @@
         $('cap-model-pill').textContent = `生成描述 · ${capModel.toUpperCase()}`;
         $('caption-text').textContent = capRes.result.caption;
       } else {
-        $('cap-model-pill').textContent = '描述模型未配置';
-        $('caption-text').textContent = '未配置可用描述权重，请检查 web/config.local.json。';
+        $('cap-model-pill').textContent = '描述模型未加载';
+        $('caption-text').textContent = '当前未加载英文描述模型权重，以下展示营养与区间分析结果。';
       }
 
       if (nutModel) {
@@ -529,8 +537,8 @@
         renderBar('fat', '脂肪', n.fat_g, null, null, 100);
         renderBar('carb', '碳水', n.carbohydrate_g, null, null, 120);
       } else {
-        $('ing-chips').innerHTML = '<span class="muted-pill">食材拆分：需在 config.local.json 配置 Task2 B 权重</span>';
-        $('nut-sub').textContent = 'Task2 B 未配置；当前仅展示区间模型五项输出';
+        $('ing-chips').innerHTML = '<span class="muted-pill">当前为快速实时模式（描述 + 90% 营养区间），完整食材拆分见「评测案例」</span>';
+        $('nut-sub').textContent = '当前展示实时营养点估计与 90% 区间（逐字段 90% 为校准目标）';
       }
 
       if (ivModel) {
@@ -596,6 +604,21 @@
   };
 
   /* ---------- Tab 2: 评测案例 ---------- */
+  document.querySelectorAll('.subview-btn').forEach((btn) => {
+    btn.onclick = () => {
+      const sv = btn.dataset.subview;
+      document.querySelectorAll('.subview-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      const isExp = sv === 'experiments';
+      $('filter-bar').hidden = isExp;
+      $('cases-gallery').hidden = isExp;
+      $('exp-section').hidden = !isExp;
+      $('cases-view-title').textContent = isExp ? '全任务定量实验总览' : '离线精选评测案例库';
+      $('cases-view-sub').textContent = isExp
+        ? '汇总任务一（V1–V4）、SCST 强化学习、任务二与营养极限挑战、LLM-as-Judge 及局部证据重排序实验指标'
+        : '点击任意卡片即可在「图像分析」中加载完整离线数据；所有结果均来自仓库真实实验记录';
+    };
+  });
+
   document.querySelectorAll('.filter-btn').forEach((btn) => {
     btn.onclick = () => {
       state.activeFilter = btn.dataset.filter;

@@ -79,6 +79,7 @@
           <div class="cap-switcher" id="cap-switcher"></div>
         </div>
         <p class="caption-text" id="caption-text">—</p>
+        <p class="caption-zh" id="caption-zh" hidden></p>
       </div>
       <div class="ingredients-footer">
         <div class="ing-chips" id="ing-chips"></div>
@@ -182,20 +183,25 @@
   <section id="view-cases" class="cases-view" hidden>
     <div class="cases-header">
       <div>
-        <h2>离线精选评测案例库</h2>
-        <p class="card-sub">点击任意卡片即可在「图像分析」中加载完整离线数据；所有结果均来自仓库真实实验记录</p>
+        <h2 id="cases-view-title">离线精选评测案例库</h2>
+        <p class="card-sub" id="cases-view-sub">点击任意卡片即可在「图像分析」中加载完整离线数据；所有结果均来自仓库真实实验记录</p>
       </div>
-      <div class="filter-bar" id="filter-bar">
-        <button type="button" class="filter-btn active" data-filter="all">全部</button>
-        <button type="button" class="filter-btn" data-filter="judge">Judge 盲评</button>
-        <button type="button" class="filter-btn" data-filter="attention">注意力热图</button>
-        <button type="button" class="filter-btn" data-filter="rerank">重排序对比</button>
+      <div class="cases-controls">
+        <div class="subview-switch" role="tablist" aria-label="评测视图切换">
+          <button type="button" class="subview-btn active" data-subview="gallery">精选案例画廊</button>
+          <button type="button" class="subview-btn" data-subview="experiments">全任务实验总览</button>
+        </div>
+        <div class="filter-bar" id="filter-bar">
+          <button type="button" class="filter-btn active" data-filter="all">全部</button>
+          <button type="button" class="filter-btn" data-filter="judge">Judge 盲评</button>
+          <button type="button" class="filter-btn" data-filter="attention">注意力热图</button>
+          <button type="button" class="filter-btn" data-filter="rerank">重排序对比</button>
+        </div>
       </div>
     </div>
     <div class="cases-gallery" id="cases-gallery"></div>
 
-    <div class="exp-section">
-      <h2>任务与创新点定量实验汇总</h2>
+    <div class="exp-section" id="exp-section" hidden>
       <div class="exp-grid" id="exp-grid"></div>
     </div>
   </section>

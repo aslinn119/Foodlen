@@ -71,7 +71,41 @@ def _read_csv(rel_path):
         return list(csv.DictReader(f))
 
 
+def _translate_offline_caption(text, exact_map):
+    if not text:
+        return ''
+    if text in exact_map:
+        return exact_map[text]
+    # Lightweight deterministic fallback for offline display only (never used in live mode)
+    s = text.strip()
+    repls = [
+        ('a plate of ', '一盘'), ('a bowl of ', '一碗'), ('a pot of ', '一锅'),
+        ('a glass bowl of ', '一玻璃碗'), ('a basket of ', '一篮'), ('a stack of ', '一叠'),
+        ('a piece of ', '一块'), ('a few pieces of ', '几块'), ('a closeup of ', '特写：'),
+        (' on a white plate', '，盛于白盘中'), (' on a round plate', '，盛于圆盘中'),
+        (' on the side', '在旁'), (' on the top', '在顶部'), (' on top', '在顶部'),
+        (' on the surface', '在表面'), (' with a spoon on the side', '，旁配勺子'),
+        (' with a pair of chopsticks on the side', '，旁配筷子'),
+        (' with ', '，配'), (' and ', '与'), (' topped with ', '，顶部撒有'),
+        (' sprinkled with ', '，撒有'), (' garnished with ', '，点缀'),
+        ('chopped green onions', '葱花'), ('chopped green onion', '葱花'),
+        ('chopped spring onions', '葱花'), ('chopped spring onion', '葱花'),
+        ('chopped parsley', '欧芹碎'), ('diced tomatoes', '番茄丁'),
+        ('sliced mushrooms', '蘑菇片'), ('minced meat', '肉末'),
+        ('golden crispy', '金黄酥脆的'), ('golden brown', '金黄棕色的'),
+        ('crispy crust', '酥脆外皮'), ('white rice', '白米饭'),
+        ('rice noodles', '米粉'), ('<UNK>', '[未知词]'),
+    ]
+    for k, v in repls:
+        s = s.replace(k, v)
+    return s
+
+
 def build_offline_cases():
+    zh_cfg = _read_json('web/offline_zh.json') or {}
+    cats_zh = zh_cfg.get('categories_zh', {})
+    caps_zh = zh_cfg.get('exact_captions_zh', {})
+
     judge_rows = _read_jsonl('evaluation/task1_stage2/outputs/judge_four_model/deepseek_web_formal/results/judge_scores.jsonl')
     blind_key = _read_json('evaluation/task1_stage2/outputs/judge_four_model/blind_key.json') or {}
     key_map = {r['candidate_id']: r for r in blind_key.get('rows', [])}
@@ -90,11 +124,13 @@ def build_offline_cases():
         meta = key_map.get(cid, {})
         fn = meta.get('image_id', '')
         cat = fn.split('/')[1] if '/' in fn else f'Sample {sid}'
+        cat_clean = cat.replace('_', ' ')
         entry = by_img.setdefault(sid, {
             'id': f'judge_{sid}',
             'sample_id': sid,
             'file_name': fn,
-            'category': cat.replace('_', ' '),
+            'category': cat_clean,
+            'category_zh': cats_zh.get(cat_clean, ''),
             'asset_id': f'judge_{sid}',
             'reference': r.get('reference', ''),
             'captions': [],
@@ -103,12 +139,15 @@ def build_offline_cases():
                 'ce_original': scst_orig.get(fn, ''),
                 'ce_continued': scst_cont.get(fn, ''),
                 'scst': scst_rl.get(fn, ''),
+                'scst_zh': _translate_offline_caption(scst_rl.get(fn, ''), caps_zh),
             } if fn in scst_rl else None,
         })
+        cand_txt = r.get('candidate', '')
         entry['captions'].append({
             'candidate_id': cid,
             'model': meta.get('model', '未知模型'),
-            'text': r.get('candidate', ''),
+            'text': cand_txt,
+            'text_zh': _translate_offline_caption(cand_txt, caps_zh),
             'scores': {
                 'visual_consistency': r.get('visual_consistency'),
                 'food_identification': r.get('food_identification'),
@@ -124,11 +163,15 @@ def build_offline_cases():
     for name in ('sample_0190', 'sample_1376', 'sample_4683'):
         cj = _read_json(f'evaluation/task1_stage2/attention_examples/{name}/caption.json')
         if cj:
+            acat = str(cj.get('category', name)).replace('_', ' ')
+            acapt = cj.get('caption', '')
             attn_cases.append({
                 'id': f'attn_{name}',
                 'sample_name': name,
-                'category': str(cj.get('category', name)).replace('_', ' '),
-                'caption': cj.get('caption', ''),
+                'category': acat,
+                'category_zh': cats_zh.get(acat, ''),
+                'caption': acapt,
+                'caption_zh': _translate_offline_caption(acapt, caps_zh),
                 'reference': cj.get('reference', ''),
                 'tokens': cj.get('tokens', []),
                 'coordinates': cj.get('coordinates', ''),
