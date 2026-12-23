@@ -16,10 +16,20 @@ def labels(value):
     return {s.strip().casefold() for s in value.split(';') if s.strip() != '-'}
 
 
-def score(packet):
+def score(packet, multi=False, ingredients=False):
     data = Path(__file__).resolve().parent/'results/pool_study.jsonl'
     fresh = [r for r in map(json.loads, data.read_text(encoding='utf8').splitlines())
              if r['split'] == 'fresh']
+    for enabled, filename in [(multi, 'multi_choices.jsonl'), (ingredients, 'ingredient_choices.jsonl')]:
+        if not enabled:
+            continue
+        selections = data.with_name(filename).read_text(encoding='utf8')
+        indices = {r['image_id']: r['indices'] for r in map(json.loads, selections.splitlines())
+                   if r['split'] == 'fresh'}
+        for row in fresh:
+            # Novel fallback sentences have no rating in the original blind packets.
+            row['chosen'].update({k: v for k, v in indices[row['image_id']].items()
+                                  if k != 'fallback'})
     key = read_csv(packet/'organizer_key.csv')
     result = {}
     for reviewer in ['A','B']:
@@ -65,4 +75,7 @@ def score(packet):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('packet', type=Path)
-    print(json.dumps(score(parser.parse_args().packet), indent=2))
+    parser.add_argument('--multi', action='store_true', help='Also score the multi-objective ablations')
+    parser.add_argument('--ingredients', action='store_true', help='Score ingredient rerankers within the original pool')
+    args = parser.parse_args()
+    print(json.dumps(score(args.packet, args.multi, args.ingredients), indent=2))

@@ -34,6 +34,8 @@ def main():
     parser.add_argument('assets', type=Path, help='Original Innovation1 model package')
     parser.add_argument('dataset', type=Path, help='Food500Cap_ready')
     parser.add_argument('out', type=Path)
+    parser.add_argument('--extension', action='store_true',
+                        help='Generate tuning pools and a separate 300-image validation sample')
     args = parser.parse_args()
     torch.set_num_threads(4)
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
@@ -48,6 +50,10 @@ def main():
                   if r['file_name'] not in used)
     fresh = random.Random(SEED).sample(rest, 40)
     old = {r['image_id']: r for r in previous[100:]}
+    if args.extension:
+        old = {r['image_id']: r for r in previous[:100]}
+        remaining = sorted(set(rest) - set(fresh))
+        fresh = random.Random(SEED + 1).sample(remaining, 300)
     results = []
     for image_id in [*old, *fresh]:
         mem = model.encode_image(tensor({'file_name': image_id}, args.dataset, device))
@@ -82,7 +88,10 @@ def main():
                    'expanded_clip': max(range(9), key=global_scores.__getitem__),
                    'beam_local': max(range(4), key=mixed.__getitem__),
                    'expanded_local': max(range(9), key=mixed.__getitem__)}
-        results.append(dict(image_id=image_id, split='historical' if image_id in old else 'fresh',
+        split = 'historical' if image_id in old else 'fresh'
+        if args.extension:
+            split = 'tune' if image_id in old else 'validation'
+        results.append(dict(image_id=image_id, split=split,
                             pool=pool, global_scores=global_scores, local_scores=local, chosen=methods))
     lines(args.out, results)
 
