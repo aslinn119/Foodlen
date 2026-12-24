@@ -3,7 +3,7 @@
     "plan.json": "a9a26450d24ebacbc8ce206fe1dd6ccd06a6b2c1e237d662c8d55696b35cd3f0",
     "train.py": "cee41ebb0680a4a902963d27c82e4966e3b8ed8729302659ec3a827e4f6b1d0e",
     "api.py": "23bdd669e85797c4b48989c3a766a8e510fbbed73d45c3af948caa54d8ffb134",
-    "run.py": "8260988f3997ab0ea5b48f4f635b0035c7dbb664235dd0701b4d362cf1e119ee",
+    "run.py": "721d7f36508c4be1b4bc103d02050ea13cc4de5ae4bdf1e9edaf70e0355fcaa9",
     "head.npz": "2b0ab2d1aa41c6146bd1d2183222a83594912bc00f18fec43750e8332d006e28",
     "group_roles.json": "6e590d54762ff52fb724beadf39cfda2e4245738dd032f8bdba7200d395883d6",
     "component_sets.json": "3ef7a8034938267e07a48d46ddb6b99da05900e8a52f4122842f2b031a919458",
@@ -31,5 +31,9 @@
   "original_lock": {
     "freeze.json": "4f7745cd7e95fdb3e8e3a0877140334822770159b229c197c1d619ccf7b0099e",
     "thresholds.json": "19e51f59ecf6b4d5c72ad73ca0b123bd5dfe74edad1425e6da1f576dfd220276"
+  },
+  "report_fix_parent": {
+    "freeze.json": "1c021332889bafb9aaeb8b1e370c5f26f006048111606e0cc5c5ab4a857400d5",
+    "thresholds.json": "2578bb4ea9ec3be224a544006d6567c65e5f43126b7c029df43ee036be6c0ceb"
   }
 }

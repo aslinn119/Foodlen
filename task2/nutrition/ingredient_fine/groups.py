@@ -44,6 +44,8 @@ def summarize(split):
 
 
 if __name__=='__main__':
+    if not __debug__:
+        raise SystemExit('Run verification without -O')
     for split in ('val','test'):
         result=summarize(split)
         target=HERE/f'{split}_groups.json'

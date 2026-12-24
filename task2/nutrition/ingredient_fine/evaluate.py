@@ -78,7 +78,12 @@ def score(split):
         result.update(bleu_4=bleu[3],rouge_l=rouge,cider_d=cider,images=len(ids))
         result["mse"] = {k:float(np.mean([(a[k]-b[k])**2 for a,b in zip(objects,truth)])) for k in NUM_KEYS}
         result["numeric_changed"] = sum(any(a[k]!=b[k] for k in NUM_KEYS) for a,b in zip(objects,baseline))
-        for obj, items in zip(objects, pred):
+        if result["numeric_changed"]:
+            raise ValueError(f"Five nutrition outputs must match normalized B in {path}")
+        for obj, items in zip(objects, pred, strict=True):
+            values = [obj[k] for k in NUM_KEYS] + [item["weight_g"] for item in obj["items"]]
+            if not np.isfinite(values).all() or min(values) < 0:
+                raise ValueError(f"Invalid nutrition or ingredient weight in {path}")
             if not 1 <= len(items) == len(obj["items"]) <= 16:
                 raise ValueError("Empty, duplicate or oversized ingredient list")
             if abs(sum(item["weight_g"] for item in obj["items"])-obj["total_weight_g"]) > .001:

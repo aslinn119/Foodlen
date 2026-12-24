@@ -3462,13 +3462,7 @@
           "interval_score": 340.2248744007578,
           "below_ids": [],
           "above_ids": [],
-          "worst": {
-            "id": "omnifood8k:8",
-            "truth": 314.6,
-            "point": 260.64364659615114,
-            "lower": 117.18517442362261,
-            "upper": 483.82005220195765
-          }
+          "worst": null
         },
         "total_calories_kcal": {
           "mae": 104.18422439155893,

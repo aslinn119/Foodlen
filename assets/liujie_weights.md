@@ -1,8 +1,8 @@
 # 权重与版本 · 刘杰
 
-## 本增量内附的 5 个文件
+## Git 外置的 5 个增量文件
 
-四个食材识别模型文件和一个创新二区间模型文件均需按原路径保留。Git 忽略它们，组内留存本 ZIP，其他机器可从包内按需恢复。不要强制提交模型权重。统计评测可直接使用保存结果，创新二的完整复核需要其 head.npz。
+四个食材识别模型文件和一个创新二区间模型文件均需按原路径保留。从组内 FoodLens_刘杰_仅增量权重_5件.zip 按目录解压到仓库根目录。使用旧增量包时只提取下表五项，避免覆盖仓库新版源码。恢复后执行 python assets/verify_liujie.py --bundle。不要强制提交模型权重。统计评测可直接使用保存结果，创新二的完整复核需要其 head.npz。
 
 | 相对仓库根目录的路径 | 字节 |
 |---|---:|
@@ -23,4 +23,4 @@
 | experiments/nutrition_challenge/checkpoints_lora_mt/best_model.pt | 353212525 |
 | experiments/nutrition_challenge/clip_model/pytorch_model.bin | 605247071 |
 
-文件校验值见 [SHA-256 清单](liujie_delta.json)。先在仓库根目录执行 python assets/verify_liujie.py --rgb 检查全部文件。项目原有 [挑战权重说明](../experiments/nutrition_challenge/external_weights.json) 仍然适用。
+文件校验值见 [SHA-256 清单](liujie_delta.json)。恢复全部九个文件后在仓库根目录执行 python assets/verify_liujie.py --rgb 检查摘要。项目原有 [挑战权重说明](../experiments/nutrition_challenge/external_weights.json) 仍然适用。

@@ -132,7 +132,7 @@ def measure(ids, y, p, lo, hi):
                 "point": p[i, j],
                 "lower": lo[i, j],
                 "upper": hi[i, j],
-            },
+            } if gap[i] > 0 else None,
         }
     return result
 

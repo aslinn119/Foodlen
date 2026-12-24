@@ -6,7 +6,7 @@ import math
 import numpy as np
 
 from . import compare as c
-from .api import FIELDS, HERE, MODES, digest, forward, from_clip, read
+from .api import FIELDS, HERE, MODES, POWER, RATIO, digest, forward, from_clip, read
 from .run import check, groups, part
 
 
@@ -21,6 +21,8 @@ def verify():
         for result, saved in zip(trial[level], recorded[level], strict=True):
             for name, value in result.items():
                 np.testing.assert_allclose(value, saved[name])
+    selected = trial["J90"][trial["selected"]]
+    assert (selected["power"], selected["ratio"]) == (POWER, RATIO)
     check()
     for file, sha in read("lock.json").items():
         assert digest(HERE / file) == sha
@@ -54,7 +56,7 @@ def verify():
         residual = np.where(y > pred, (y - pred) / u, (pred - y) / lower)
         if joint:
             residual = np.amax(residual, axis=1, keepdims=True)
-        k = math.ceil(641 * p)
+        k = math.ceil((len(ids) + 1) * p)
         q = np.sort(residual, axis=0)[k - 1]
         assert k == config[mode]["scene_rank"]
         if mode != "B5":
@@ -109,6 +111,16 @@ def verify():
                     ],
                     [r[k] for k in ["mae", "mse", "coverage", "width", "interval_score"]],
                 )
+                if distance.max() == 0:
+                    assert r["worst"] is None
+                else:
+                    i = int(distance.argmax())
+                    case = r["worst"]
+                    assert case["id"] == s[i]
+                    np.testing.assert_allclose(
+                        [case[k] for k in ("truth", "point", "lower", "upper")],
+                        [t[i, j], pred[i, j], low[i, j], high[i, j]],
+                    )
                 bins = np.searchsorted(cuts[:, j], a[:, j], side="left")
                 qr[split][mode][k] = [
                     {"n": int((bins == i).sum()), "hits": int(good[bins == i, j].sum())}

@@ -1,6 +1,7 @@
 {
   "reason": "保留模块原有数据忽略规则，这些文件仅在本地候选副本存在，不推送",
   "paths": [
+    "experiments/nutrition_challenge/innovation2/head.npz",
     "experiments/reranking/assets/images/val/AEbleflaesk/AEbleflaesk_00039.jpg",
     "experiments/reranking/assets/images/val/Aburaage/Aburaage_00039.jpg",
     "experiments/reranking/assets/images/val/Almond_biscuit/Almond_biscuit_00037.jpg",
@@ -207,6 +208,10 @@
     "experiments/reranking/weights/clip/special_tokens_map.json",
     "experiments/reranking/weights/clip/tokenizer.json",
     "experiments/reranking/weights/clip/tokenizer_config.json",
-    "experiments/reranking/weights/clip/vocab.json"
+    "experiments/reranking/weights/clip/vocab.json",
+    "task2/nutrition/ingredient_fine/head.npz",
+    "task2/nutrition/ingredient_local/balanced.pt",
+    "task2/nutrition/ingredient_plus/head.npz",
+    "task2/nutrition/ingredient_spatial/smooth.pt"
   ]
 }

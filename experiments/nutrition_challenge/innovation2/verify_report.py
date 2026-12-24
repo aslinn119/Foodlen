@@ -96,4 +96,6 @@ def verify():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run verification without -O")
     verify()
