@@ -1,0 +1,1 @@
+{"selection": "Training and validation only. Match validation recall. Do not increase false positives overall or for rare classes, do not reduce rare hits. Select micro F1 + .12 rare F1.", "data": "same 2338 fit, 414 validation. Later 506 historical test for retrospective reporting only."}

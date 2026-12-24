@@ -1,0 +1,35 @@
+{
+  "previous": {
+    "micro": 0.48893572181243417,
+    "precision": 0.4596334819217434,
+    "tp": 928,
+    "fp": 1091,
+    "recall": 0.522228474957794,
+    "tail_hits": 16,
+    "tail_fp": 27,
+    "tail_f": 0.15311004784688995
+  },
+  "selected": {
+    "head": 5,
+    "mix": 0.15,
+    "bonus": 0.05,
+    "threshold": 0.2191599110486068,
+    "micro": 0.4915254237288136,
+    "precision": 0.464232116058029,
+    "tp": 928,
+    "fp": 1071,
+    "recall": 0.522228474957794,
+    "tail_hits": 17,
+    "tail_fp": 27,
+    "tail_f": 0.1619047619047619
+  },
+  "eligible": 3,
+  "hashes": {
+    "ingredient_fine/visual.py": "67c0a0a0e4c0450c02efb1709342910a6f9ce6103deb55928ab247e2c1c0e872",
+    "ingredient_fine/extract.py": "304d58cb8bacc32c62c5a1897e94718b88a4f997d7b8c08d8d1005b83af4a098",
+    "ingredient_fine/model.py": "5d5bfb32a914edbc0992d878d69e85f51c977ec436e1a2f0aa62276f17d6f8fb",
+    "ingredient_fine/head.npz": "dcb4cb6ff00a78c67212e4bc1e74af7b218e1f8415a575d5dd271f9dd3adbb7d",
+    "ingredient_fine/protocol.json": "0c89360080a639cd9698d743d63dc1c183f5656c45a2fc4e602ccab4b5ca6c14",
+    "ingredient_spatial/matched.json": "f1e93e3fe6089be3e78b01366d8bbb0cc17927826c051538919e56ac7366e0a3"
+  }
+}

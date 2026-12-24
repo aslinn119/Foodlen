@@ -1,0 +1,12 @@
+{
+  "scope": "Retrospective Task2 B only. Train heads on training labels. Validation selects model. No test selection.",
+  "evaluation": "Exact names. Fixed macro across the 151 labels in ingredients.json, including zero F1 classes, micro, counts, three text metrics, five numeric MSE. Tail=1..20 training dishes, complex=at least 5 distinct ingredients.",
+  "architecture": "Frozen CLIP LoRA at 384, block 10 spatial tokens and global features. Compare average and attention pooling, class weighting and asymmetric loss, blend with frozen ingredient_plus.",
+  "selection": "Maximize validation micro F1 conditional on precision and recall at least ingredient_plus. Prefer higher fixed vocabulary macro F1 for ties. Reuse previous if none improve. Freeze before test.",
+  "seeds": [
+    31,
+    71,
+    113
+  ],
+  "epochs": 20
+}

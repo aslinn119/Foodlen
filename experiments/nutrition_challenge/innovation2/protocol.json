@@ -1,0 +1,21 @@
+{
+  "scope": "retrospective only; historical CLIP+LoRA; five fields; no selection",
+  "seed": "foodlens-bias-v1",
+  "roles": "SHA256(seed|ID) ascending in old calibration. Omni 2267 fit,1700 calibrate,1701 internal validation. Meta 75/75, NV 30/30. Old evaluation for retrospective transfer only.",
+  "methods": [
+    "B0 abs",
+    "B1 OLS+abs",
+    "B2 signed equal tails",
+    "B3 scaled abs",
+    "B4 OLS+scaled abs"
+  ],
+  "parameters": "per field ordinary least squares with intercept; clip corrected point at zero; scale=sqrt(0.25+point/max(median(fit truth),1e-6)); q rank ceil(0.90*(n+1)); signed ranks floor(.05*(n+1)),ceil(.95*(n+1)); endpoints clipped at zero; interval score width+20*distance; no retuning",
+  "inputs": {
+    "results/calibration_predictions.jsonl": "94b7b58711b3107d1d7b60aa523b3e00e7a2131b4e1a091d9901509354633449",
+    "results/evaluation_predictions.jsonl": "02929085be568d221fb21661792ccca7a691252fb2bdc8eaf41c3030f426a691",
+    "metafood_extension/calibration_predictions.json": "ab1758097de2cfd6f66aabf9b3f53cd5c656e8048f8712b3015a0b320e4ca6a4",
+    "metafood_extension/evaluation_predictions.json": "fe2801f19014b2206a595ed677a6d3419bc3389f517e29b771c12ad5f98b6616",
+    "nutritionverse_extension/calibration_predictions.json": "3d9797551010ffce0445b079c04d330b95d2bf82f3b6219a0e9f80bc00f4fbf1",
+    "nutritionverse_extension/evaluation_predictions.json": "19538d6fcf833ade32a99cce0c31c2dd4dcff642e4ebcd5e8f9ee56de184d5ce"
+  }
+}

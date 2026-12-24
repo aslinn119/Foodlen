@@ -1,0 +1,104 @@
+{
+  "v3": {
+    "micro_p": 0.3202338421565443,
+    "micro_r": 0.5548677546426561,
+    "micro_f1": 0.4060955518945634,
+    "macro_f1": 0.20935848113374347,
+    "macro_class_scope": "fixed_ingredient_vocabulary",
+    "macro_class_count": 151,
+    "out_of_vocabulary_names": [
+      "pepperoni",
+      "pilaf",
+      "sandwiches",
+      "toast",
+      "tortilla"
+    ],
+    "sample_p": 0.401889317740767,
+    "sample_r": 0.6138915901597062,
+    "sample_f1": 0.45638756796344176,
+    "zero_f1_classes": 79,
+    "tp": 986,
+    "fp": 2093,
+    "fn": 791,
+    "bleu_4": 0.5101248708837712,
+    "rouge_l": 0.7280995303378273,
+    "cider_d": 0.21603874840809115,
+    "images": 414,
+    "mse": {
+      "total_weight_g": 6823.98188405797,
+      "total_calories_kcal": 16098.982463768116,
+      "protein_g": 146.48942028985505,
+      "fat_g": 66.08661835748792,
+      "carbohydrate_g": 119.16985507246376
+    },
+    "numeric_changed": 0
+  },
+  "previous": {
+    "micro_p": 0.4596334819217434,
+    "micro_r": 0.522228474957794,
+    "micro_f1": 0.4889357218124341,
+    "macro_f1": 0.23102118511049635,
+    "macro_class_scope": "fixed_ingredient_vocabulary",
+    "macro_class_count": 151,
+    "out_of_vocabulary_names": [
+      "pepperoni",
+      "pilaf",
+      "sandwiches",
+      "toast",
+      "tortilla"
+    ],
+    "sample_p": 0.5499352733954184,
+    "sample_r": 0.6098937093502311,
+    "sample_f1": 0.5566662376960191,
+    "zero_f1_classes": 86,
+    "tp": 928,
+    "fp": 1091,
+    "fn": 849,
+    "bleu_4": 0.6414430149048143,
+    "rouge_l": 0.7784393117495417,
+    "cider_d": 0.4234542364252628,
+    "images": 414,
+    "mse": {
+      "total_weight_g": 6823.98188405797,
+      "total_calories_kcal": 16098.982463768116,
+      "protein_g": 146.48942028985505,
+      "fat_g": 66.08661835748792,
+      "carbohydrate_g": 119.16985507246376
+    },
+    "numeric_changed": 0
+  },
+  "new": {
+    "micro_p": 0.464232116058029,
+    "micro_r": 0.522228474957794,
+    "micro_f1": 0.4915254237288135,
+    "macro_f1": 0.23788059734395764,
+    "macro_class_scope": "fixed_ingredient_vocabulary",
+    "macro_class_count": 151,
+    "out_of_vocabulary_names": [
+      "pepperoni",
+      "pilaf",
+      "sandwiches",
+      "toast",
+      "tortilla"
+    ],
+    "sample_p": 0.5556899253457225,
+    "sample_r": 0.6127576663808547,
+    "sample_f1": 0.5579405223081786,
+    "zero_f1_classes": 85,
+    "tp": 928,
+    "fp": 1071,
+    "fn": 849,
+    "bleu_4": 0.6435354469593021,
+    "rouge_l": 0.7778599998490873,
+    "cider_d": 0.41826815581983234,
+    "images": 414,
+    "mse": {
+      "total_weight_g": 6823.98188405797,
+      "total_calories_kcal": 16098.982463768116,
+      "protein_g": 146.48942028985505,
+      "fat_g": 66.08661835748792,
+      "carbohydrate_g": 119.16985507246376
+    },
+    "numeric_changed": 0
+  }
+}

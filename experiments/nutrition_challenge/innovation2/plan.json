@@ -1,0 +1,13 @@
+{
+  "goal": "90% per field, no test tuning. All new results retrospective. Original CLIP+LoRA image predictions. Same component-disjoint OmniFood8K roles as grouped B0-B4.",
+  "base_version": "omnifood-abs90-v1-94b7b58711b3",
+  "roles": "3694 train; 697 development checkpoint selection only; 640 residual calibration only; 637 retrospective internal and 2368 historical shifted evaluation only. No original evaluation access before freeze in this run.",
+  "head": "8 quantile networks, five CLIP predicted values as input. Pinball loss with monotonicity penalty; normalize targets on train, sort ensemble quantiles. Median point, asymmetric spread around median.",
+  "B5": "90% standard scene split conformal rank 577. Use .05 and .95 quantiles for left and right scale, minimum .03 training median.",
+  "B6": "Primary conservative 90% per field. Use max of B5 threshold and 90% one-sided tolerance rank on component-group maxima at delta=.01 per field.",
+  "B7": "Predeclared extra headroom for shift. Calibrate at 95%, same algorithm as B6, .025 and .975 quantile scales. This costs width. Not a nominal 90% run.",
+  "J90_J95": "Separate joint comparisons. Max across fields per scene, then max across group. Same rule using delta=.05. No claim of guaranteed coverage for shifted evaluation.",
+  "policy": "No picking a winner or changing thresholds using evaluation metrics; compare all B0-B7 and joint variants on identical splits. No model replacement.",
+  "extension": "E90 and E95 reuse the frozen head with spread raised to 0.7 relative to training median. Lower spread multiplier 0.9. Selected solely on 697 development samples by grouped five-fold screening, no calibration or evaluation in selection.",
+  "scope": "This is a refactor of the frozen historical experiment plus exploratory E90/E95. Internal and historical evaluation outcomes have been seen and are retrospective."
+}

@@ -1,0 +1,35 @@
+{
+  "hashes": {
+    "plan.json": "a9a26450d24ebacbc8ce206fe1dd6ccd06a6b2c1e237d662c8d55696b35cd3f0",
+    "train.py": "cee41ebb0680a4a902963d27c82e4966e3b8ed8729302659ec3a827e4f6b1d0e",
+    "api.py": "23bdd669e85797c4b48989c3a766a8e510fbbed73d45c3af948caa54d8ffb134",
+    "run.py": "8260988f3997ab0ea5b48f4f635b0035c7dbb664235dd0701b4d362cf1e119ee",
+    "head.npz": "2b0ab2d1aa41c6146bd1d2183222a83594912bc00f18fec43750e8332d006e28",
+    "group_roles.json": "6e590d54762ff52fb724beadf39cfda2e4245738dd032f8bdba7200d395883d6",
+    "component_sets.json": "3ef7a8034938267e07a48d46ddb6b99da05900e8a52f4122842f2b031a919458",
+    "protocol.json": "bd6d25deacc9fa76cf5f174ccdb06ec09f869953d8215d617780318d99f66b32",
+    "compare.py": "aface66128639fdaf600fb0e0319c8205fbfd42d18913f78b77d3571a4fac82b",
+    "screen.py": "f45bbc54f49da9a25cdf6acc5ac453a13b16e1e34fddf05053d1b13eb9c5ec5e"
+  },
+  "select_mae": [
+    56.671558145140885,
+    91.57280789862764,
+    4.339110233153157,
+    7.8014091665222605,
+    10.287013264479944
+  ],
+  "epochs": [
+    54,
+    52,
+    63,
+    52,
+    53,
+    64,
+    38,
+    57
+  ],
+  "original_lock": {
+    "freeze.json": "4f7745cd7e95fdb3e8e3a0877140334822770159b229c197c1d619ccf7b0099e",
+    "thresholds.json": "19e51f59ecf6b4d5c72ad73ca0b123bd5dfe74edad1425e6da1f576dfd220276"
+  }
+}

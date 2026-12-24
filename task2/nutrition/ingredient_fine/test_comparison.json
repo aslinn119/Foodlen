@@ -1,0 +1,98 @@
+{
+  "v3": {
+    "micro_p": 0.38245866283249463,
+    "micro_r": 0.6024915062287656,
+    "micro_f1": 0.4678979771328056,
+    "macro_f1": 0.2594609861527415,
+    "macro_class_scope": "fixed_ingredient_vocabulary",
+    "macro_class_count": 151,
+    "out_of_vocabulary_names": [
+      "bread",
+      "pilaf",
+      "tuna salad"
+    ],
+    "sample_p": 0.5245265878171016,
+    "sample_r": 0.6748147054965237,
+    "sample_f1": 0.5593875805168668,
+    "zero_f1_classes": 71,
+    "tp": 1064,
+    "fp": 1718,
+    "fn": 702,
+    "bleu_4": 0.5529438667330061,
+    "rouge_l": 0.7625550724151936,
+    "cider_d": 0.46166446720133975,
+    "images": 506,
+    "mse": {
+      "total_weight_g": 4038.955316205533,
+      "total_calories_kcal": 12041.798735177867,
+      "protein_g": 95.14926877470356,
+      "fat_g": 58.609604743083004,
+      "carbohydrate_g": 120.55140316205534
+    },
+    "numeric_changed": 0
+  },
+  "previous": {
+    "micro_p": 0.5471421592574499,
+    "micro_r": 0.6342015855039638,
+    "micro_f1": 0.5874639391555206,
+    "macro_f1": 0.33204757905696414,
+    "macro_class_scope": "fixed_ingredient_vocabulary",
+    "macro_class_count": 151,
+    "out_of_vocabulary_names": [
+      "bread",
+      "pilaf",
+      "tuna salad"
+    ],
+    "sample_p": 0.6694065020399012,
+    "sample_r": 0.7239710772319468,
+    "sample_f1": 0.678408803809368,
+    "zero_f1_classes": 69,
+    "tp": 1120,
+    "fp": 927,
+    "fn": 646,
+    "bleu_4": 0.6603080481080139,
+    "rouge_l": 0.804720844514843,
+    "cider_d": 0.7469599981985927,
+    "images": 506,
+    "mse": {
+      "total_weight_g": 4038.955316205533,
+      "total_calories_kcal": 12041.798735177867,
+      "protein_g": 95.14926877470356,
+      "fat_g": 58.609604743083004,
+      "carbohydrate_g": 120.55140316205534
+    },
+    "numeric_changed": 0
+  },
+  "new": {
+    "micro_p": 0.5521140609636185,
+    "micro_r": 0.6359003397508494,
+    "micro_f1": 0.5910526315789474,
+    "macro_f1": 0.3365093738901716,
+    "macro_class_scope": "fixed_ingredient_vocabulary",
+    "macro_class_count": 151,
+    "out_of_vocabulary_names": [
+      "bread",
+      "pilaf",
+      "tuna salad"
+    ],
+    "sample_p": 0.6776709593656235,
+    "sample_r": 0.7270586297760211,
+    "sample_f1": 0.6835012186432164,
+    "zero_f1_classes": 68,
+    "tp": 1123,
+    "fp": 911,
+    "fn": 643,
+    "bleu_4": 0.6618179975386603,
+    "rouge_l": 0.8042685933387057,
+    "cider_d": 0.7635189938931023,
+    "images": 506,
+    "mse": {
+      "total_weight_g": 4038.955316205533,
+      "total_calories_kcal": 12041.798735177867,
+      "protein_g": 95.14926877470356,
+      "fat_g": 58.609604743083004,
+      "carbohydrate_g": 120.55140316205534
+    },
+    "numeric_changed": 0
+  }
+}

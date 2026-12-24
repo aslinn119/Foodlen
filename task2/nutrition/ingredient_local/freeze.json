@@ -1,0 +1,26 @@
+{
+  "chosen": {
+    "mode": "balanced",
+    "mix": 0.25,
+    "threshold": 0.32,
+    "micro": 0.4834592341755666,
+    "precision": 0.45004849660523766,
+    "recall": 0.522228474957794
+  },
+  "modes": [
+    "balanced"
+  ],
+  "files": {
+    "ingredient_local/balanced.pt": "dab2e60d3c919ff186ee5c18f6bfa7fcb5128167caa67b7414b0941d74807dbc",
+    "ingredient_local/protocol.json": "28fff0bfccca1e1ffa7f1adc0c6d7e71ec53ad1e30b02b2bd9906a69350d765b",
+    "ingredient_local/train.py": "57d16f36f9a890c363c1b07ddf46f5b549e9d177aa1ae7b0a67a89babbdf00a5",
+    "ingredient_local/visual.py": "a43369f2c6519ed98fb865705aa91b954fef79342cd600da3cacd13e305cfb8f",
+    "ingredient_local/selection.json": "0799cb01d3e5f01a34814fc5df9246ab858b38a18a04f7bf2cfac7317a7099c0",
+    "ingredient_local/losses.json": "0b01ec32c90a32d64b8ceecab34c544692a9011de4a19fb92478ea6cfd2cf0ed",
+    "ingredient_local/predict.py": "13073cd2e1ab0cd354ca2d887b244ac49a6af33e30bd2b8b310e9f0426c67a01",
+    "ingredient_plus/freeze.json": "73ad9d73a7ad77a9debcf1b32a39223368940bb278d5e59cfffabfd499c3c7f6",
+    "clip_model/config.json": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770"
+  },
+  "correction": "Restore the exact training-only positive-weight logit offset from selection. No reselection or weight training.",
+  "original_selection_sha256": "0799cb01d3e5f01a34814fc5df9246ab858b38a18a04f7bf2cfac7317a7099c0"
+}

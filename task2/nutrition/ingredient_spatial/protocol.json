@@ -1,0 +1,5 @@
+{
+  "data": "Task2 training labels only. Original train and val feature caches. No test selection.",
+  "architecture": "Top-6 and log-mean-exp pooling of 144 regions, 3 seeds x 24 epochs per architecture.",
+  "selection": "Use validation only. Require micro F1, precision, recall, tail hits and tail F1 at least previous. Rank by micro F1 + 0.15*tail F1. Tail means 1..20 train images. Retrospective only."
+}

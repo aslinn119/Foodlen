@@ -1,0 +1,20 @@
+{
+  "config": {
+    "source": 2,
+    "mix": 0.75,
+    "threshold": 0.37,
+    "micro_f1": 0.46019465934614423,
+    "precision": 0.4134529147982063,
+    "recall": 0.5188519977490152
+  },
+  "head": "a66e16576bba0ba2bddad66611b266f3b3edfcb9d42aa1e95da5e5b00a1f8c11",
+  "source": "4a3e83dbaebb8d45383a263d1bccd7bb83aa1daa92363ff2fecb6080d7862fe8",
+  "extract": "71c82c88b38df7ddba6adc79acd826650674d67c8dac293a940d2ee020b6f723",
+  "dependencies": {
+    "ingredients.json": "871ab925bff55f672b12637b9db53a7484ed296c18f1a8ad9e4f2f4f3e09e953",
+    "checkpoints_lora_mt_normalized/best_model.pt": "2137f327e97f1e31f547ec689862f772f540914c2d5abe350c6dd1f48c4b6522",
+    "model_lora.py": "e499c4ee369a972d20ba8fe089ed646b3bbe6d7d66d8ff0688b1d4951a1e8927",
+    "predict.py": "93552087a9f4d5f8a2899a6ee5d532b5e651bb7dede92d5873d2c79389b18727",
+    "constrained_caption.py": "1ce440b41625b5bd665292416b333973c3456bf041fcb2063c5e0f40a5b14b16"
+  }
+}
